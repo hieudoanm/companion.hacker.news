@@ -15,10 +15,12 @@ build: typecheck
 	mkdir -p $(V3)
 	cp $(BUILD)/content.js $(V3)/content.js
 	cp public/manifest/v3/manifest.json $(V3)/manifest.json
+	cp -R public/icons $(V3)/icons
 	# --- MV2 ---
 	mkdir -p $(V2)
 	cp $(BUILD)/content.js $(V2)/content.js
 	cp public/manifest/v2/manifest.json $(V2)/manifest.json
+	cp -R public/icons $(V2)/icons
 
 package: build
 	mkdir -p $(ARTIFACTS)

@@ -1,0 +1,529 @@
+openapi: 3.1.0
+info:
+  title: Hacker News API
+  description: |
+    The Hacker News Firebase API provides near real-time access to public Hacker News
+    data via a Firebase-backed REST interface. All endpoints are read-only and
+    return JSON. There is currently no rate limit.
+
+    URIs are prefixed with `https://hacker-news.firebaseio.com/v0/`. For versioning,
+    only removal of a non-optional field or alteration of an existing field will be
+    considered an incompatible change. Clients should gracefully handle additional
+    fields they do not expect and simply ignore them.
+
+    For bugs, please email api@ycombinator.com.
+  version: 0.1.0
+  contact:
+    name: Hacker News API
+    email: api@ycombinator.com
+  license:
+    name: Firebase
+    url: https://firebase.google.com
+servers:
+  - url: https://hacker-news.firebaseio.com/v0
+    description: Production Firebase endpoint
+tags:
+  - name: Items
+    description: Stories, comments, jobs, Ask HNs, polls, and poll options.
+  - name: Users
+    description: Public HN user profiles.
+  - name: Story Feeds
+    description: Curated lists of story IDs for top, new, best, ask, show, and job feeds.
+  - name: Live Data
+    description: Max item ID, changed items, and changed profiles.
+paths:
+  /item/{id}:
+    get:
+      operationId: getItem
+      tags:
+        - Items
+      summary: Get an item by ID
+      description: |
+        Returns a single item (story, comment, job, poll, or pollopt) by its unique
+        integer ID. The response may be `null` if the item does not exist.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The item's unique integer ID.
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+            example: 8863
+      responses:
+        '200':
+          description: The requested item.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+              examples:
+                story:
+                  summary: Story
+                  value:
+                    by: dhouston
+                    descendants: 71
+                    id: 8863
+                    kids:
+                      - 8952
+                      - 9224
+                      - 8917
+                    score: 111
+                    time: 1175714200
+                    title: 'My YC app: Dropbox - Throw away your USB drive'
+                    type: story
+                    url: http://www.getdropbox.com/u/2/screencast.html
+                comment:
+                  summary: Comment
+                  value:
+                    by: norvig
+                    id: 2921983
+                    kids:
+                      - 2922097
+                      - 2922429
+                    parent: 2921506
+                    text: >-
+                      Aw shucks, guys ... you make me blush with your compliments.<p>Tell
+                      you what, Ill make a deal: I'll keep writing if you keep reading. K?
+                    time: 1314211127
+                    type: comment
+                pollopt:
+                  summary: Poll option
+                  value:
+                    by: pg
+                    id: 160705
+                    poll: 160704
+                    score: 335
+                    text: "Yes, ban them; I'm tired of seeing Valleywag stories on News.YC."
+                    time: 1207886576
+                    type: pollopt
+                null:
+                  summary: Item not found
+                  value: null
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /user/{id}:
+    get:
+      operationId: getUser
+      tags:
+        - Users
+      summary: Get a user by username
+      description: |
+        Returns a public HN user profile. Only users that have public activity
+        (comments or story submissions) on the site are available through the API.
+        The response may be `null` if the user does not exist.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The user's case-sensitive unique username.
+          schema:
+            type: string
+            example: jl
+      responses:
+        '200':
+          description: The requested user profile.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+              example:
+                about: This is a test
+                created: 1173923446
+                id: jl
+                karma: 2937
+                submitted:
+                  - 8265435
+                  - 8168423
+                  - 8090946
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /topstories:
+    get:
+      operationId: getTopStories
+      tags:
+        - Story Feeds
+      summary: Get top story IDs
+      description: |
+        Returns up to 500 top story IDs (also includes jobs), ordered by rank.
+        Use these IDs with `GET /item/{id}` to fetch full story objects.
+      responses:
+        '200':
+          description: An array of story IDs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryIdList'
+              example:
+                - 9129911
+                - 9129199
+                - 9127761
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /newstories:
+    get:
+      operationId: getNewStories
+      tags:
+        - Story Feeds
+      summary: Get new story IDs
+      description: |
+        Returns up to 500 newest story IDs, ordered from newest to oldest.
+        Use these IDs with `GET /item/{id}` to fetch full story objects.
+      responses:
+        '200':
+          description: An array of story IDs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryIdList'
+              example:
+                - 9129911
+                - 9129199
+                - 9127761
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /beststories:
+    get:
+      operationId: getBestStories
+      tags:
+        - Story Feeds
+      summary: Get best story IDs
+      description: |
+        Returns up to 500 best story IDs, ordered by best rank over the past 24 hours.
+        Use these IDs with `GET /item/{id}` to fetch full story objects.
+      responses:
+        '200':
+          description: An array of story IDs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryIdList'
+              example:
+                - 9129911
+                - 9129199
+                - 9127761
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /askstories:
+    get:
+      operationId: getAskStories
+      tags:
+        - Story Feeds
+      summary: Get Ask HN story IDs
+      description: |
+        Returns up to 200 of the latest Ask HN story IDs.
+        Use these IDs with `GET /item/{id}` to fetch full story objects.
+      responses:
+        '200':
+          description: An array of story IDs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryIdList'
+              example:
+                - 9127232
+                - 9128437
+                - 9128451
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /showstories:
+    get:
+      operationId: getShowStories
+      tags:
+        - Story Feeds
+      summary: Get Show HN story IDs
+      description: |
+        Returns up to 200 of the latest Show HN story IDs.
+        Use these IDs with `GET /item/{id}` to fetch full story objects.
+      responses:
+        '200':
+          description: An array of story IDs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryIdList'
+              example:
+                - 9127232
+                - 9128437
+                - 9128451
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /jobstories:
+    get:
+      operationId: getJobStories
+      tags:
+        - Story Feeds
+      summary: Get job story IDs
+      description: |
+        Returns up to 200 of the latest job story IDs.
+        Use these IDs with `GET /item/{id}` to fetch full story objects.
+      responses:
+        '200':
+          description: An array of story IDs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryIdList'
+              example:
+                - 9127232
+                - 9128437
+                - 9128451
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /maxitem:
+    get:
+      operationId: getMaxItem
+      tags:
+        - Live Data
+      summary: Get the current maximum item ID
+      description: |
+        Returns the current largest item ID as a plain integer. You can walk
+        backward from this ID to discover all items.
+      responses:
+        '200':
+          description: The maximum item ID.
+          content:
+            application/json:
+              schema:
+                type: integer
+                format: int64
+                minimum: 1
+                example: 9130260
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /updates:
+    get:
+      operationId: getUpdates
+      tags:
+        - Live Data
+      summary: Get changed items and profiles
+      description: |
+        Returns the item and profile IDs that have changed since the last fetch.
+        This is useful for observing front page ranking, new items, and new profiles
+        when combined with Firebase change notifications.
+      responses:
+        '200':
+          description: Changed item and profile IDs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Updates'
+              example:
+                items:
+                  - 8423305
+                  - 8420805
+                  - 8423379
+                profiles:
+                  - thefox
+                  - mdda
+                  - plinkplonk
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  schemas:
+    Item:
+      type: object
+      description: |
+        A Hacker News item. Stories, comments, jobs, Ask HNs, polls, and poll options
+        are all represented as items. The set of fields present depends on the item
+        type. All items have at least an `id`.
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+          description: The item's unique ID.
+          example: 8863
+        deleted:
+          type: boolean
+          description: '`true` if the item is deleted.'
+          example: false
+        type:
+          type: string
+          enum: [job, story, comment, poll, pollopt]
+          description: The type of item.
+          example: story
+        by:
+          type: string
+          description: The username of the item's author.
+          example: dhouston
+        time:
+          type: integer
+          format: int64
+          description: Creation date of the item, in Unix Time (seconds since epoch).
+          example: 1175714200
+        text:
+          type: string
+          description: The comment, story or poll text. HTML.
+          example: '<i>or</i> HN: the Next Iteration<p>I get the impression...'
+        dead:
+          type: boolean
+          description: '`true` if the item is dead.'
+          example: false
+        parent:
+          type: integer
+          format: int64
+          description: "The comment's parent: either another comment or the relevant story."
+          example: 2921506
+        poll:
+          type: integer
+          format: int64
+          description: The pollopt's associated poll.
+          example: 160704
+        kids:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: The IDs of the item's comments, in ranked display order.
+          example: [8952, 9224, 8917, 8884]
+        url:
+          type: string
+          format: uri
+          description: The URL of the story.
+          example: http://www.getdropbox.com/u/2/screencast.html
+        score:
+          type: integer
+          description: The story's score, or the votes for a pollopt.
+          example: 111
+        title:
+          type: string
+          description: The title of the story, poll or job. HTML.
+          example: 'My YC app: Dropbox - Throw away your USB drive'
+        parts:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: A list of related pollopts, in display order.
+          example: [126810, 126811, 126812]
+        descendants:
+          type: integer
+          description: In the case of stories or polls, the total comment count.
+          example: 71
+      required:
+        - id
+
+    User:
+      type: object
+      description: |
+        A public Hacker News user profile. Only users with public activity
+        (comments or story submissions) are available.
+      properties:
+        id:
+          type: string
+          description: The user's unique username. Case-sensitive. Required.
+          example: jl
+        created:
+          type: integer
+          format: int64
+          description: Creation date of the user, in Unix Time (seconds since epoch).
+          example: 1173923446
+        karma:
+          type: integer
+          description: The user's karma.
+          example: 2937
+        about:
+          type: string
+          description: The user's optional self-description. HTML.
+          example: This is a test
+        submitted:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: List of the user's stories, polls and comments.
+          example: [8265435, 8168423, 8090946]
+      required:
+        - id
+        - created
+        - karma
+
+    StoryIdList:
+      type: array
+      description: |
+        An ordered list of story IDs. For top and new stories, up to 500 IDs are
+        returned. For ask, show, and job stories, up to 200 IDs are returned.
+      items:
+        type: integer
+        format: int64
+        minimum: 1
+      example: [9129911, 9129199, 9127761, 9128141]
+
+    Updates:
+      type: object
+      description: Changed item and profile IDs since the last fetch.
+      properties:
+        items:
+          type: array
+          items:
+            type: integer
+            format: int64
+          description: IDs of items that have changed.
+          example: [8423305, 8420805, 8423379]
+        profiles:
+          type: array
+          items:
+            type: string
+          description: Usernames of profiles that have changed.
+          example: [thefox, mdda, plinkplonk]
+      required:
+        - items
+        - profiles
+
+  responses:
+    BadRequest:
+      description: The request was invalid.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: Invalid request
+    InternalServerError:
+      description: An unexpected server error occurred.
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: Internal server error
+
+  parameters:
+    ItemId:
+      name: id
+      in: path
+      required: true
+      description: The item's unique integer ID.
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+        example: 8863
+    UserId:
+      name: id
+      in: path
+      required: true
+      description: The user's case-sensitive unique username.
+      schema:
+        type: string
+        example: jl

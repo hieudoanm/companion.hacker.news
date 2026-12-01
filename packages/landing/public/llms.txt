@@ -1,0 +1,19 @@
+# Hacker News
+
+> A browser extension that prettifies the Hacker News login and password-reset
+> pages, plus a live mirror of the top stories via the official Hacker News API.
+
+## Pages
+
+- [Home](/): Project overview and feature highlights.
+- [Top Posts](/posts): The current top stories on Hacker News, fetched
+  client-side from the official Firebase API
+  (https://github.com/HackerNews/API).
+- [Downloads](/downloads): Browser extension artifacts (zip/xpi/crx) for
+  Chromium and Firefox, attached to GitHub Releases.
+
+## Extension
+
+- Source: `packages/extensions/browsers` — Manifest V2 + V3 content script.
+- Runs only on `news.ycombinator.com/login`, `/forgot`, and `/forget`.
+- Pure CSS/DOM presentational changes; no network requests.

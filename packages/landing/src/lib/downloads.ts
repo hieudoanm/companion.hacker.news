@@ -1,0 +1,73 @@
+import { repositoryUrl } from './site';
+
+export const releaseDownloadUrl = (asset: string): string =>
+  `${repositoryUrl}/releases/latest/download/${asset}`;
+
+export const releasePageUrl = `${repositoryUrl}/releases/latest`;
+
+export interface DownloadLink {
+  label: string;
+  href: string;
+}
+
+export interface DownloadItem {
+  platform: string;
+  description: string;
+  links: DownloadLink[];
+}
+
+export const browserExtensionDownloads: DownloadItem[] = [
+  {
+    platform: 'Chromium',
+    description:
+      'Chrome, Edge, Brave and other Chromium browsers — Manifest V3. Self-signed .crx or load the .zip unpacked.',
+    links: [
+      {
+        label: 'Chrome (.crx)',
+        href: releaseDownloadUrl('extension-browser-hacker-news-v3.crx'),
+      },
+      {
+        label: 'Zip (.zip)',
+        href: releaseDownloadUrl('extension-browser-hacker-news-v3.zip'),
+      },
+    ],
+  },
+  {
+    platform: 'Firefox',
+    description: 'Mozilla Firefox (Gecko) — MV3 recommended via .xpi, MV2 zip for legacy versions.',
+    links: [
+      {
+        label: 'Firefox (.xpi)',
+        href: releaseDownloadUrl('extension-browser-hacker-news-v3.xpi'),
+      },
+      {
+        label: 'MV2 (.zip)',
+        href: releaseDownloadUrl('extension-browser-hacker-news-v2.zip'),
+      },
+    ],
+  },
+];
+
+export const mobileAppDownloads: DownloadItem[] = [
+  {
+    platform: 'Android',
+    description: 'Tauri app for Hacker News — debug APK for sideloading.',
+    links: [
+      {
+        label: 'Android (.apk)',
+        href: releaseDownloadUrl('hacker-news-android.apk'),
+      },
+    ],
+  },
+  {
+    platform: 'iOS',
+    description:
+      'Tauri app for Hacker News — unsigned archive; install via Xcode or Apple Configurator.',
+    links: [
+      {
+        label: 'iOS (.zip)',
+        href: releaseDownloadUrl('hacker-news-ios.zip'),
+      },
+    ],
+  },
+];

@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes: hackernews --default;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'hackernews';
+  default: true;
+  prefersdark: false;
+  color-scheme: 'light';
+  --color-base-100: #f6f6ef;
+  --color-base-200: #efece0;
+  --color-base-300: #ddd8c4;
+  --color-base-content: #1c1c1c;
+  --color-primary: #ff6600;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e05e00;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ff8533;
+  --color-accent-content: #1c1c1c;
+  --color-neutral: oklch(14% 0.005 250);
+  --color-neutral-content: oklch(92% 0.004 250);
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin 'daisyui/theme' {
+  name: 'hackernews-dark';
+  default: false;
+  prefersdark: false;
+  color-scheme: 'dark';
+  --color-base-100: #16181d;
+  --color-base-200: #1e2128;
+  --color-base-300: #33363d;
+  --color-base-content: #ececec;
+  --color-neutral: oklch(14% 0.005 285.823);
+  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-primary: #ff8533;
+  --color-primary-content: #1c1c1c;
+  --color-secondary: #ff6600;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffa366;
+  --color-accent-content: #1c1c1c;
+  --color-info: oklch(74% 0.16 232.661);
+  --color-info-content: oklch(29% 0.066 243.157);
+  --color-success: oklch(76% 0.177 163.223);
+  --color-success-content: oklch(37% 0.077 168.94);
+  --color-warning: oklch(82% 0.189 84.429);
+  --color-warning-content: oklch(41% 0.112 45.904);
+  --color-error: oklch(71% 0.194 13.428);
+  --color-error-content: oklch(27% 0.105 12.094);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* theme toggle icons: moon shows in light mode, sun in dark mode */
+[data-theme='hackernews-dark'] .theme-icon-moon,
+[data-theme='hackernews'] .theme-icon-sun {
+  display: none;
+}
+
+/* soften outline button borders (unlayered so it wins over daisyUI states) */
+.btn.btn-outline {
+  --btn-border: color-mix(in oklab, var(--btn-color, var(--color-base-content)) 35%, transparent);
+}

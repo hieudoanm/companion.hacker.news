@@ -16,6 +16,9 @@ describe('isTargetUrl', () => {
     expect(isTargetUrl('https://news.ycombinator.com/login/?go=submit')).toBe(
       true
     );
+    expect(isTargetUrl('https://news.ycombinator.com/login?goto=jobs')).toBe(
+      true
+    );
   });
 
   it('rejects other HN pages', () => {
@@ -121,5 +124,38 @@ describe('beautify', () => {
     // jsdom always has a body; simulate the guard via the attribute instead.
     document.body.setAttribute('data-hn-beautified', '');
     expect(beautify()).toBe(false);
+  });
+
+  it('includes a theme toggle button in the topbar', () => {
+    localStorage.clear();
+    document.body.innerHTML = '<b>Login</b><form></form>';
+    expect(beautify()).toBe(true);
+    const toggle = document.querySelector('.hn-theme-toggle');
+    expect(toggle).not.toBeNull();
+    expect(toggle?.getAttribute('aria-label')).toBe('Toggle color theme');
+  });
+
+  it('cycles theme on toggle click and persists to localStorage', () => {
+    localStorage.clear();
+    document.body.innerHTML = '<b>Login</b><form></form>';
+    expect(beautify()).toBe(true);
+    const toggle = document.querySelector(
+      '.hn-theme-toggle'
+    ) as HTMLButtonElement;
+    // auto → light
+    toggle.click();
+    expect(localStorage.getItem('hn-beautify-theme')).toBe('light');
+    expect(document.body.getAttribute('data-theme')).toBe('light');
+    expect(toggle.textContent).toBe('☀');
+    // light → dark
+    toggle.click();
+    expect(localStorage.getItem('hn-beautify-theme')).toBe('dark');
+    expect(document.body.getAttribute('data-theme')).toBe('dark');
+    expect(toggle.textContent).toBe('☾');
+    // dark → auto
+    toggle.click();
+    expect(localStorage.getItem('hn-beautify-theme')).toBe('auto');
+    expect(document.body.getAttribute('data-theme')).toBeNull();
+    expect(toggle.textContent).toBe('◐');
   });
 });

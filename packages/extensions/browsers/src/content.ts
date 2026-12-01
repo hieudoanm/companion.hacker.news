@@ -4,6 +4,48 @@ import { HN_CSS } from './styles';
 const STYLE_ID = 'hn-beautify-styles';
 const ROOT_CLASS = 'hn-beautify';
 const DONE_ATTR = 'data-hn-beautified';
+const THEME_KEY = 'hn-beautify-theme';
+
+type Theme = 'auto' | 'light' | 'dark';
+
+const THEMES: Theme[] = ['auto', 'light', 'dark'];
+
+const THEME_ICONS: Record<Theme, string> = {
+  auto: '◐',
+  light: '☀',
+  dark: '☾',
+};
+
+const readTheme = (): Theme => {
+  try {
+    const stored = localStorage.getItem(THEME_KEY);
+    if (stored === 'light' || stored === 'dark' || stored === 'auto')
+      return stored;
+  } catch {
+    // localStorage unavailable
+  }
+  return 'auto';
+};
+
+const applyTheme = (theme: Theme): void => {
+  if (theme === 'auto') {
+    document.body.removeAttribute('data-theme');
+  } else {
+    document.body.setAttribute('data-theme', theme);
+  }
+};
+
+const cycleTheme = (): Theme => {
+  const current = readTheme();
+  const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]!;
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {
+    // localStorage unavailable
+  }
+  applyTheme(next);
+  return next;
+};
 
 export const injectStyles = (): void => {
   if (document.getElementById(STYLE_ID)) return;
@@ -60,7 +102,16 @@ const buildTopbar = (): HTMLElement => {
   const sub = document.createElement('span');
   sub.className = 'hn-topbar-sub';
   sub.textContent = 'sign in';
-  bar.append(logo, title, sub);
+  const toggle = document.createElement('button');
+  toggle.className = 'hn-theme-toggle';
+  toggle.type = 'button';
+  toggle.setAttribute('aria-label', 'Toggle color theme');
+  toggle.textContent = THEME_ICONS[readTheme()];
+  toggle.addEventListener('click', () => {
+    const next = cycleTheme();
+    toggle.textContent = THEME_ICONS[next];
+  });
+  bar.append(logo, title, sub, toggle);
   return bar;
 };
 
@@ -97,6 +148,7 @@ export const beautify = (): boolean => {
 
 export const boot = (): void => {
   if (!isTargetUrl(location.href)) return;
+  applyTheme(readTheme());
   beautify();
 };
 

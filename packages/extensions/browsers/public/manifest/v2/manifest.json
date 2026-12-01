@@ -6,9 +6,9 @@
   "content_scripts": [
     {
       "matches": [
-        "https://news.ycombinator.com/login",
-        "https://news.ycombinator.com/forgot",
-        "https://news.ycombinator.com/forget"
+        "https://news.ycombinator.com/login*",
+        "https://news.ycombinator.com/forgot*",
+        "https://news.ycombinator.com/forget*"
       ],
       "js": ["content.js"],
       "run_at": "document_idle"

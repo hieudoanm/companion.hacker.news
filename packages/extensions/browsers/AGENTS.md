@@ -8,11 +8,12 @@ Scope: `packages/extensions/browsers/**`. Follow the repository-level `AGENTS.md
   `news.ycombinator.com/login`, `/forgot`, and `/forget`.
 - `src/styles.ts` — injected stylesheet (`HN_CSS`) using the official Hacker News
   palette (`#ff6600` orange, `#f6f6ef` paper) plus a `prefers-color-scheme: dark`
-  variant.
+  variant and a manual `data-theme` override for the toggle.
 - `src/content.ts` — entry point: `beautify()` regroups the bare HN markup
-  (`<b>` headings + forms + links) into cards and injects the top bar, shell,
-  and footnote. Keep DOM manipulation here thin and idempotent
-  (`data-hn-beautified` guard).
+  (`<b>` headings + forms + links) into cards and injects the top bar (with
+  theme toggle), shell, and footnote. Theme preference persists in
+  `localStorage` under `hn-beautify-theme` (`auto`/`light`/`dark`). Keep DOM
+  manipulation here thin and idempotent (`data-hn-beautified` guard).
 
 ## Contracts
 

@@ -166,7 +166,7 @@ export const HN_CSS = `
   color: var(--hn-muted);
 }
 @media (prefers-color-scheme: dark) {
-  .hn-beautify {
+  .hn-beautify:not([data-theme='light']) {
     --hn-bg: #16181d;
     --hn-card: #1e2128;
     --hn-ink: #ececec;
@@ -174,11 +174,46 @@ export const HN_CSS = `
     --hn-line: #33363d;
     --hn-link: #8ab4f8;
   }
-  .hn-beautify input[type="text"],
-  .hn-beautify input[type="password"],
-  .hn-beautify input[type="email"] {
+  .hn-beautify:not([data-theme='light']) input[type="text"],
+  .hn-beautify:not([data-theme='light']) input[type="password"],
+  .hn-beautify:not([data-theme='light']) input[type="email"] {
     background: #14161a;
     color: var(--hn-ink);
   }
+}
+.hn-beautify[data-theme='dark'] {
+  --hn-bg: #16181d;
+  --hn-card: #1e2128;
+  --hn-ink: #ececec;
+  --hn-muted: #9aa0a6;
+  --hn-line: #33363d;
+  --hn-link: #8ab4f8;
+}
+.hn-beautify[data-theme='dark'] input[type="text"],
+.hn-beautify[data-theme='dark'] input[type="password"],
+.hn-beautify[data-theme='dark'] input[type="email"] {
+  background: #14161a;
+  color: var(--hn-ink);
+}
+.hn-beautify .hn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+  padding: 0;
+  border: 1px solid var(--hn-line);
+  border-radius: 8px;
+  background: var(--hn-card);
+  color: var(--hn-muted);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.hn-beautify .hn-theme-toggle:hover {
+  color: var(--hn-ink);
+  border-color: var(--hn-orange);
 }
 `;

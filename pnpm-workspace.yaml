@@ -2,3 +2,14 @@ packages:
   - packages/**
 
 minimumReleaseAge: 0
+
+allowBuilds:
+  '@scarf/scarf': true
+  '@tree-sitter-grammars/tree-sitter-yaml': true
+  core-js-pure: true
+  esbuild: true
+  tree-sitter: true
+  tree-sitter-json: true
+  tree-sitter-json@0.24.8: true
+  tree-sitter@0.21.1: true
+  tree-sitter@0.22.4: true

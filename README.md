@@ -1,22 +1,78 @@
 # hacker.news
 
-Tools for [Hacker News](https://news.ycombinator.com): a browser extension that
-prettifies the login and password-reset pages, and a static landing site with
-downloads and a live mirror of the top posts.
+[![CI](https://github.com/hieudoanm/hacker.news/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/hacker.news/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Packages
+Topics: `hacker-news`, `browser-extension`, `nextjs`, `tauri`
 
-| Package                        | Description                                                 |
-| ------------------------------ | ----------------------------------------------------------- |
-| `packages/extensions/browsers` | Manifest V2/V3 browser extension for `news.ycombinator.com` |
-| `packages/landing`             | Next.js static site (`/`, `/downloads`, `/posts`)           |
+Tools for [Hacker News](https://news.ycombinator.com): a browser extension
+that prettifies the login and password-reset pages, a static site with
+downloads and a live mirror of the top posts, and Tauri mobile apps.
+
+![hacker.news — Hacker News tools](assets/branding/png/og.png)
+
+**Live demo:** <https://hieudoanm.github.io/hacker.news/>
+
+## Features
+
+- **Sign-in Beautifier extension** — Manifest V2 + V3 builds that restyle
+  `news.ycombinator.com/login`, `/forgot`, and `/forget` with the official
+  orange-on-paper theme, card layout, and a light/dark/auto theme toggle.
+  Pure presentational content script: no network requests, no remote code.
+- **Landing site** — static Next.js export with `/downloads`, a live `/posts`
+  mirror (top/new/best stories), and `/swagger` API docs, deployed to GitHub
+  Pages.
+- **Mobile apps** — the landing site wrapped in a Tauri shell; CI publishes a
+  debug Android APK and an unsigned iOS `.xcarchive` to the rolling `latest`
+  release.
+
+## Repository layout
+
+```text
+packages/
+  extensions/browsers/   # MV2/MV3 browser extension (@hackernews/browser)
+  landing/               # Next.js static site + Tauri shell (@hackernews/landing)
+scripts/                 # install.sh (prebuilt release) / install-local.sh
+assets/                  # branding (svg → png via svg-to-png.sh)
+```
+
+## Get started
+
+Install the extension from the latest release:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/hacker.news/master/scripts/install.sh | bash
+
+# or build + install from a local checkout
+./scripts/install-local.sh
+```
+
+Both accept `--chrome` (default), `--firefox`, `--legacy`, and `--all`.
 
 ## Development
 
 ```bash
 pnpm install
-pnpm --filter @hackernews/landing dev
-pnpm --filter @hackernews/browser package
+pnpm landing:dev        # landing site on :3000
+pnpm extension:build    # extension → dist/v2 + dist/v3
+pnpm extension:package  # also produces download/*.zip + *.xpi + *.crx
 ```
 
-See [AGENTS.md](AGENTS.md) for repository conventions.
+Checks (also run by CI and the Husky pre-commit hook):
+
+```bash
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
+```
+
+The mobile shells live in `packages/landing/src-tauri` — see
+[`packages/landing/AGENTS.md`](packages/landing/AGENTS.md) for the
+`pnpm --filter @hackernews/landing tauri:*` commands.
+
+## Documentation
+
+- [Site & docs](https://hieudoanm.github.io/hacker.news/)
+- [Extension README](packages/extensions/browsers/README.md)
+- [Agent/contributor guide](AGENTS.md) · [Contributing](CONTRIBUTING.md)
+
+## License
+
+[MIT](LICENSE)

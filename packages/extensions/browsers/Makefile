@@ -10,7 +10,7 @@ NAME = hacker-news
 build: typecheck
 	rimraf $(BUILD) $(V2) $(V3)
 	mkdir -p $(BUILD)
-	esbuild src/content.ts --bundle --format=iife --target=es2022 --outfile=$(BUILD)/content.js
+	esbuild src/content/index.ts --bundle --format=iife --target=es2022 --outfile=$(BUILD)/content.js
 	# --- MV3 ---
 	mkdir -p $(V3)
 	cp $(BUILD)/content.js $(V3)/content.js

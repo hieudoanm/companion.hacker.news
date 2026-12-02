@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { isTargetUrl, TARGET_PATHS, HN_HOST } from './pages';
-import { beautify, groupIntoCards, injectStyles } from './content';
+import { beautify, groupIntoCards, injectStyles } from './index';
 
 describe('isTargetUrl', () => {
   it('matches the login page', () => {

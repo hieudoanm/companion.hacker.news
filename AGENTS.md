@@ -2,7 +2,7 @@
 
 Browser extension and landing site for [Hacker News](https://news.ycombinator.com).
 
-## Repository layout
+## Structure
 
 ```text
 hacker.news/
@@ -12,7 +12,7 @@ hacker.news/
 │   └── landing/       # Next.js static site — home, /downloads, /posts
 ```
 
-## Getting started
+## Commands
 
 ```bash
 pnpm install

@@ -2,7 +2,7 @@
 
 Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
 
-## Architecture and content
+## Structure
 
 - This is a Next.js 16 App Router site exported as static files (`output:
 'export'`). Keep every route compatible with static export: no API routes,
@@ -30,7 +30,7 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
   sections, data transforms, or shared controls instead of page-sized
   components.
 
-## Public assets, accessibility, and security
+## Conventions
 
 - `public/` holds deployment-ready assets (favicon, manifest, sitemap,
   robots, llms.txt, humans.txt). Keep them consistent when changing branding

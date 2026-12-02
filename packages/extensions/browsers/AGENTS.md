@@ -2,7 +2,7 @@
 
 Scope: `packages/extensions/browsers/**`. Follow the repository-level `AGENTS.md` first.
 
-## Architecture
+## Structure
 
 - `src/pages.ts` — target-page detection (`isTargetUrl`): only
   `news.ycombinator.com/login`, `/forgot`, and `/forget`.
@@ -15,7 +15,7 @@ Scope: `packages/extensions/browsers/**`. Follow the repository-level `AGENTS.md
   `localStorage` under `hn-beautify-theme` (`auto`/`light`/`dark`). Keep DOM
   manipulation here thin and idempotent (`data-hn-beautified` guard).
 
-## Contracts
+## Conventions
 
 - Manifests live in `public/manifest/v2|v3/`; the Makefile assembles `dist/v2`
   and `dist/v3` with the bundled `content.js`. Keep both manifests in sync

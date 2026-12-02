@@ -41,8 +41,8 @@ jobs:
         run: pnpm --filter @hackernews/browser lint
       - name: Format check extension
         run: pnpm --filter @hackernews/browser format:check
-      - name: Test extension
-        run: pnpm --filter @hackernews/browser test
+      - name: Test extension (coverage)
+        run: pnpm --filter @hackernews/browser test:coverage
       - name: Build extension
         run: pnpm --filter @hackernews/browser build
       - name: Package extension
@@ -79,8 +79,8 @@ jobs:
         run: pnpm --filter @hackernews/landing lint
       - name: Format check landing
         run: pnpm --filter @hackernews/landing format:check
-      - name: Test landing
-        run: pnpm --filter @hackernews/landing test
+      - name: Test landing (coverage)
+        run: pnpm --filter @hackernews/landing test:coverage
       - name: Build landing
         run: pnpm --filter @hackernews/landing build
       - name: Upload Pages artifact

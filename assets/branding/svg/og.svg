@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <rect width="1200" height="630" fill="#f6f6ef"/>
   <g transform="translate(72 105)">
-    <rect width="420" height="420" fill="#ff6600" rx="72"/>
-    <text x="210" y="292" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="230" font-weight="700" fill="#ffffff">Y</text>
+    <rect width="420" height="420" fill="#F39A62" rx="72"/>
+    <text x="210" y="292" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="230" font-weight="700" fill="#E6E8ED">Y</text>
   </g>
   <text x="560" y="245" font-family="Inter, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#1c1c1c">hacker.news</text>
   <text x="562" y="315" font-family="Inter, Helvetica, Arial, sans-serif" font-size="34" fill="#555555">Browser extension and landing site for Hacker News.</text>
   <rect x="72" y="390" width="1056" height="2" fill="#dddddd"/>
   <text x="74" y="455" font-family="ui-monospace, Menlo, monospace" font-size="26" fill="#777777">browser extension · static site · hn api</text>
-  <text x="74" y="510" font-family="Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#ff6600">hieudoanm.github.io/hacker.news/</text>
+  <text x="74" y="510" font-family="Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="600" fill="#F39A62">hieudoanm.github.io/hacker.news/</text>
 </svg>

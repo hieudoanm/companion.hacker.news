@@ -1,12 +1,14 @@
 @import 'tailwindcss';
 
 @plugin 'daisyui' {
-  themes: hackernews --default;
+  themes:
+    hackernews-dark --default,
+    hackernews-light;
 }
 
 @plugin 'daisyui/theme' {
-  name: 'hackernews';
-  default: true;
+  name: 'hackernews-light';
+  default: false;
   prefersdark: false;
   color-scheme: 'light';
   --color-base-100: #f6f6ef;
@@ -41,15 +43,15 @@
 
 @plugin 'daisyui/theme' {
   name: 'hackernews-dark';
-  default: false;
-  prefersdark: false;
+  default: true;
+  prefersdark: true;
   color-scheme: 'dark';
-  --color-base-100: #16181d;
-  --color-base-200: #1e2128;
-  --color-base-300: #33363d;
-  --color-base-content: #ececec;
-  --color-neutral: oklch(14% 0.005 285.823);
-  --color-neutral-content: oklch(92% 0.004 286.32);
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
   --color-primary: #ff8533;
   --color-primary-content: #1c1c1c;
   --color-secondary: #ff6600;
@@ -76,7 +78,7 @@
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
 [data-theme='hackernews-dark'] .theme-icon-moon,
-[data-theme='hackernews'] .theme-icon-sun {
+[data-theme='hackernews-light'] .theme-icon-sun {
   display: none;
 }
 

@@ -4,7 +4,7 @@ import type { FC } from 'react';
 import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'hackernews-theme';
-export const LIGHT_THEME = 'hackernews';
+export const LIGHT_THEME = 'hackernews-light';
 export const DARK_THEME = 'hackernews-dark';
 
 const toggleTheme = () => {

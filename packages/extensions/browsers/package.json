@@ -14,7 +14,8 @@
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
     "clean": "rimraf dist .build",
-    "package": "make package"
+    "package": "make package",
+    "safari": "make safari"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

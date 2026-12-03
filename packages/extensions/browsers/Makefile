@@ -4,7 +4,7 @@ V3 = dist/v3
 ARTIFACTS = download
 NAME = hacker-news
 
-.PHONY: build package zip xpi typecheck clean
+.PHONY: build package zip xpi safari typecheck clean
 
 # Bundle the content script with esbuild and assemble dist/v2 (MV2) + dist/v3 (MV3).
 build: typecheck
@@ -30,6 +30,27 @@ package: build
 	python3 scripts/make-crx.py $(V3) $(CURDIR)/$(ARTIFACTS)/extension-browser-$(NAME)-v3.crx $(CURDIR)/$(BUILD)/crx-key.pem
 	web-ext build --source-dir $(V2) --artifacts-dir $(ARTIFACTS) --filename extension-browser-$(NAME)-v2.xpi --overwrite-dest
 	web-ext build --source-dir $(V3) --artifacts-dir $(ARTIFACTS) --filename extension-browser-$(NAME)-v3.xpi --overwrite-dest
+
+# Package the MV3 build as a Safari web extension: syncs dist/v3 into the
+# Xcode project's resources, builds <App>.app with the .appex in PlugIns and
+# zips it to download/. Requires macOS + Xcode (xcodegen only needed to
+# regenerate safari/*.xcodeproj). Set SAFARI_IDENTITY to a signing identity
+# for a signed build; default is ad-hoc.
+SAFARI_DIR = safari
+SAFARI_APP = Hacker News Sign-in Beautifier
+SAFARI_IDENTITY ?= -
+
+safari:
+	@test -d $(V3) || $(MAKE) build
+	rsync -a --delete --exclude .gitkeep $(V3)/ $(SAFARI_DIR)/Resources/
+	xcodebuild -project $(SAFARI_DIR)/HackerNews.xcodeproj \
+		-scheme HackerNews -configuration Release \
+		-derivedDataPath $(SAFARI_DIR)/build/dd \
+		CODE_SIGN_IDENTITY="$(SAFARI_IDENTITY)" build
+	mkdir -p $(ARTIFACTS)
+	rm -f $(ARTIFACTS)/extension-browser-$(NAME)-safari.zip
+	cd "$(SAFARI_DIR)/build/dd/Build/Products/Release" && \
+		zip -r -y $(CURDIR)/$(ARTIFACTS)/extension-browser-$(NAME)-safari.zip "$(SAFARI_APP).app"
 
 # Type-check only.
 typecheck:

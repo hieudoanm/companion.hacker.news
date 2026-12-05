@@ -137,6 +137,8 @@ describe('story feeds', () => {
     expect(isStoryType('bogus')).toBe(false);
     expect(storyFeed('job').endpoint).toBe('jobstories');
     expect(storyFeed('top').endpoint).toBe('topstories');
+    // unknown type falls back to the first feed
+    expect(storyFeed('bogus' as never).type).toBe('top');
   });
 
   it('fetchStoryIds hits the typed endpoint', async () => {

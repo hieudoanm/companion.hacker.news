@@ -63,4 +63,34 @@ describe('PostsClient', () => {
     render(<PostsClient type='job' />);
     await waitFor(() => expect(screen.getByText('No stories found.')).toBeInTheDocument());
   });
+
+  it('renders singular units and fallback values for sparse items', async () => {
+    mockedFetch.mockResolvedValue([
+      story(1, {
+        url: undefined,
+        score: 1,
+        descendants: 1,
+        by: undefined,
+        time: undefined,
+      }),
+    ]);
+    render(<PostsClient type='top' />);
+    await waitFor(() => expect(screen.getByText('Story 1')).toBeInTheDocument());
+
+    expect(screen.getByText('1 point')).toBeInTheDocument();
+    expect(screen.getByText('1 comment')).toBeInTheDocument();
+    expect(screen.getByText('by unknown')).toBeInTheDocument();
+    // no url → links to the HN item page and shows no domain
+    const link = screen.getByRole('link', { name: /Story 1/ });
+    expect(link).toHaveAttribute('href', 'https://news.ycombinator.com/item?id=1');
+    expect(screen.queryByText(/\(example\.com\)/)).not.toBeInTheDocument();
+  });
+
+  it('defaults missing score and descendants to zero', async () => {
+    mockedFetch.mockResolvedValue([story(2, { score: undefined, descendants: undefined })]);
+    render(<PostsClient type='new' />);
+    await waitFor(() => expect(screen.getByText('Story 2')).toBeInTheDocument());
+    expect(screen.getByText('0 points')).toBeInTheDocument();
+    expect(screen.getByText('0 comments')).toBeInTheDocument();
+  });
 });

@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import StoryTypePage, { generateStaticParams, dynamicParams } from '../page';
+import StoryTypePage, { generateMetadata, generateStaticParams, dynamicParams } from '../page';
 import { fetchStories } from '@/lib/posts';
 import type { HNItem } from '@/lib/posts';
 
@@ -59,5 +59,17 @@ describe('StoryTypePage', () => {
 
   it('calls notFound for unknown types', async () => {
     await expect(StoryTypePage({ params: params('bogus') })).rejects.toThrow('NEXT_NOT_FOUND');
+  });
+
+  it('generates metadata for a valid feed type', async () => {
+    const meta = await generateMetadata({ params: params('ask') });
+    expect(meta.title).toBe('Ask Posts');
+    expect(meta.alternates?.canonical).toContain('/posts/ask');
+    expect(meta.openGraph?.url).toContain('/posts/ask');
+  });
+
+  it('returns empty metadata for unknown types', async () => {
+    const meta = await generateMetadata({ params: params('bogus') });
+    expect(meta).toEqual({});
   });
 });

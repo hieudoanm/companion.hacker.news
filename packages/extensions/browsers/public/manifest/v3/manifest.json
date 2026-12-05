@@ -21,7 +21,7 @@
     }
   ],
   "author": "Hieu Doan",
-  "homepage_url": "https://github.com/hieudoanm/hacker.news",
+  "homepage_url": "https://github.com/hieudoanm/companion.hacker.news",
   "browser_specific_settings": {
     "gecko": {
       "id": "hacker-news-browser@hieudoanm.github.io",

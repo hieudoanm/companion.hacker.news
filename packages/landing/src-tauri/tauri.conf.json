@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "hacker.news",
+  "productName": "companion.hacker.news",
   "version": "0.1.0",
-  "identifier": "io.github.hieudoanm.hacker.news",
+  "identifier": "io.github.hieudoanm.companion.hacker.news",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:3000",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "hacker.news",
+        "title": "companion.hacker.news",
         "width": 1024,
         "height": 768
       }

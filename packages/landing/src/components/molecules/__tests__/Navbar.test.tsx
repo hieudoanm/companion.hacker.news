@@ -3,19 +3,22 @@ import { describe, expect, it } from 'vitest';
 import Navbar from '../Navbar';
 
 const props = {
-  name: 'hacker.news',
+  name: 'companion.hacker.news',
   logoSrc: '/logo.svg',
   links: [
     { label: 'Posts', href: '/posts/' },
     { label: 'Downloads', href: '/downloads/' },
   ],
-  githubUrl: 'https://github.com/hieudoanm/hacker.news',
+  githubUrl: 'https://github.com/hieudoanm/companion.hacker.news',
 };
 
 describe('Navbar', () => {
   it('renders the brand and nav links', () => {
     render(<Navbar {...props} />);
-    expect(screen.getByRole('link', { name: /hacker\.news/i })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: /companion\.hacker\.news/i })).toHaveAttribute(
+      'href',
+      '/',
+    );
     expect(screen.getByRole('link', { name: /posts/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /downloads/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', props.githubUrl);

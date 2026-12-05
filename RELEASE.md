@@ -31,13 +31,13 @@ The landing site wrapped as installable iOS/Android apps.
 #### Landing site
 
 Static export of `packages/landing` — already live at
-<https://hieudoanm.github.io/hacker.news/>; nothing to download.
+<https://hieudoanm.github.io/companion.hacker.news/>; nothing to download.
 
 ### Quick start
 
 ```sh
 # install the extension from this release (Chrome/Edge default)
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/hacker.news/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.hacker.news/master/scripts/install.sh | bash
 
 # or from a local checkout
 ./scripts/install-local.sh --all
@@ -55,23 +55,23 @@ pnpm --filter @hackernews/landing tauri ios build
 
 ### What's inside
 
-- **Extension** ([`packages/extensions/browsers`](https://github.com/hieudoanm/hacker.news/tree/master/packages/extensions/browsers)) — content script + MV2/MV3 manifests.
-- **Landing site** ([`packages/landing`](https://github.com/hieudoanm/hacker.news/tree/master/packages/landing)) — `/`, `/downloads`, `/posts`, `/swagger`.
+- **Extension** ([`packages/extensions/browsers`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/extensions/browsers)) — content script + MV2/MV3 manifests.
+- **Landing site** ([`packages/landing`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/landing)) — `/`, `/downloads`, `/posts`, `/swagger`.
 - **Tauri shell** — `packages/landing/src-tauri` produces the mobile artifacts above.
 
 ### Documentation
 
-- [README](https://github.com/hieudoanm/hacker.news#readme)
-- [Site & docs](https://hieudoanm.github.io/hacker.news/)
-- [Extension README](https://github.com/hieudoanm/hacker.news/blob/master/packages/extensions/browsers/README.md)
-- [Contributing](https://github.com/hieudoanm/hacker.news/blob/master/CONTRIBUTING.md)
+- [README](https://github.com/hieudoanm/companion.hacker.news#readme)
+- [Site & docs](https://hieudoanm.github.io/companion.hacker.news/)
+- [Extension README](https://github.com/hieudoanm/companion.hacker.news/blob/master/packages/extensions/browsers/README.md)
+- [Contributing](https://github.com/hieudoanm/companion.hacker.news/blob/master/CONTRIBUTING.md)
 
 ### Download links
 
-[dl-ext-v3-zip]: https://github.com/hieudoanm/hacker.news/releases/latest/download/extension-browser-hacker-news-v3.zip
-[dl-ext-v3-crx]: https://github.com/hieudoanm/hacker.news/releases/latest/download/extension-browser-hacker-news-v3.crx
-[dl-ext-v3-xpi]: https://github.com/hieudoanm/hacker.news/releases/latest/download/extension-browser-hacker-news-v3.xpi
-[dl-ext-v2-zip]: https://github.com/hieudoanm/hacker.news/releases/latest/download/extension-browser-hacker-news-v2.zip
-[dl-ext-v2-xpi]: https://github.com/hieudoanm/hacker.news/releases/latest/download/extension-browser-hacker-news-v2.xpi
-[dl-mobile-android]: https://github.com/hieudoanm/hacker.news/releases/latest/download/hacker-news-android.apk
-[dl-mobile-ios]: https://github.com/hieudoanm/hacker.news/releases/latest/download/hacker-news-ios.zip
+[dl-ext-v3-zip]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.zip
+[dl-ext-v3-crx]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.crx
+[dl-ext-v3-xpi]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.xpi
+[dl-ext-v2-zip]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v2.zip
+[dl-ext-v2-xpi]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v2.xpi
+[dl-mobile-android]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/hacker-news-android.apk
+[dl-mobile-ios]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/hacker-news-ios.zip

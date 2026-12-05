@@ -2,13 +2,13 @@
 
 ## Site routes
 
-| Route          | Content                                   |
-| -------------- | ----------------------------------------- |
-| `/`            | Home                                      |
-| `/downloads`   | Extension install page                    |
-| `/posts`       | Live HN story mirror (top/new/best)       |
-| `/swagger`     | OpenAPI UI for `openapi/hacker.news.yaml` |
-| `/sitemap.xml` | Generated sitemap                         |
+| Route          | Content                                             |
+| -------------- | --------------------------------------------------- |
+| `/`            | Home                                                |
+| `/downloads`   | Extension install page                              |
+| `/posts`       | Live HN story mirror (top/new/best)                 |
+| `/swagger`     | OpenAPI UI for `openapi/companion.hacker.news.yaml` |
+| `/sitemap.xml` | Generated sitemap                                   |
 
 ## Data source
 

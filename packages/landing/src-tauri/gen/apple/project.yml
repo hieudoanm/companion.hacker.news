@@ -1,6 +1,6 @@
 name: hacker-news
 options:
-  bundleIdPrefix: io.github.hieudoanm.hacker.news
+  bundleIdPrefix: io.github.hieudoanm.companion.hacker.news
   deploymentTarget:
     iOS: 15.0
 fileGroups: [../../src]
@@ -10,8 +10,8 @@ configs:
 settingGroups:
   app:
     base:
-      PRODUCT_NAME: hacker.news
-      PRODUCT_BUNDLE_IDENTIFIER: io.github.hieudoanm.hacker.news
+      PRODUCT_NAME: companion.hacker.news
+      PRODUCT_BUNDLE_IDENTIFIER: io.github.hieudoanm.companion.hacker.news
 targetTemplates:
   app:
     type: application

@@ -1,6 +1,6 @@
-# hacker.news
+# companion.hacker.news
 
-[![CI](https://github.com/hieudoanm/hacker.news/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/hacker.news/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.hacker.news/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.hacker.news/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `hacker-news`, `browser-extension`, `nextjs`, `tauri`
 
@@ -8,9 +8,9 @@ Tools for [Hacker News](https://news.ycombinator.com): a browser extension
 that prettifies the login and password-reset pages, a static site with
 downloads and a live mirror of the top posts, and Tauri mobile apps.
 
-![hacker.news — Hacker News tools](assets/branding/png/og.png)
+![companion.hacker.news — Hacker News tools](assets/branding/png/og.png)
 
-**Live demo:** <https://hieudoanm.github.io/hacker.news/>
+**Live demo:** <https://hieudoanm.github.io/companion.hacker.news/>
 
 ## Features
 
@@ -40,7 +40,7 @@ assets/                  # branding (svg → png via svg-to-png.sh)
 Install the extension from the latest release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/hieudoanm/hacker.news/master/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.hacker.news/master/scripts/install.sh | bash
 
 # or build + install from a local checkout
 ./scripts/install-local.sh
@@ -69,7 +69,7 @@ The mobile shells live in `packages/landing/src-tauri` — see
 
 ## Documentation
 
-- [Site & docs](https://hieudoanm.github.io/hacker.news/)
+- [Site & docs](https://hieudoanm.github.io/companion.hacker.news/)
 - [Extension README](packages/extensions/browsers/README.md)
 - [Agent/contributor guide](AGENTS.md) · [Contributing](CONTRIBUTING.md)
 

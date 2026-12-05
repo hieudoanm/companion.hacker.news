@@ -1,6 +1,6 @@
 [package]
 name = "hacker-news"
-description = "hacker.news landing app"
+description = "companion.hacker.news landing app"
 version = "0.1.0"
 edition = "2024"
 

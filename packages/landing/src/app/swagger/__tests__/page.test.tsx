@@ -11,7 +11,9 @@ vi.mock('@/components/swagger/SwaggerClient', () => ({
 describe('SwaggerPage', () => {
   it('renders the Swagger client with the correct spec URL', () => {
     render(<SwaggerPage />);
-    expect(screen.getByTestId('swagger-client')).toHaveTextContent('/openapi/hacker.news.yaml');
+    expect(screen.getByTestId('swagger-client')).toHaveTextContent(
+      '/openapi/companion.hacker.news.yaml',
+    );
   });
 
   it('has API Reference metadata', async () => {

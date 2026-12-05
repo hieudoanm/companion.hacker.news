@@ -3,8 +3,8 @@ import type { FC } from 'react';
 import SwaggerClient from '@/components/swagger/SwaggerClient';
 import { siteName } from '@/lib/site';
 
-const BASE = process.env.NODE_ENV === 'production' ? '/hacker.news' : '';
-const SPEC_URL = `${BASE}/openapi/hacker.news.yaml`;
+const BASE = process.env.NODE_ENV === 'production' ? '/companion.hacker.news' : '';
+const SPEC_URL = `${BASE}/openapi/companion.hacker.news.yaml`;
 
 export const metadata: Metadata = {
   title: 'API Reference',

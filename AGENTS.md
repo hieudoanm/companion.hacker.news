@@ -5,7 +5,7 @@ Browser extension and landing site for [Hacker News](https://news.ycombinator.co
 ## Structure
 
 ```text
-hacker.news/
+companion.hacker.news/
 ├── packages/
 │   ├── extensions/
 │   │   └── browsers/  # Browser extension (MV2 + MV3) — prettifies HN sign-in pages

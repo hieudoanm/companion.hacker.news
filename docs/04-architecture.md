@@ -5,7 +5,7 @@
   nothing network-bound; manifests per MV2/MV3 under `public/manifest/`.
 - **`packages/landing`** — Next.js 16 static export. `/posts` fetches the
   public HN Firebase/Algolia API at build/request time per its data
-  strategy; `/swagger` renders `public/openapi/hacker.news.yaml`.
+  strategy; `/swagger` renders `public/openapi/companion.hacker.news.yaml`.
 - **Tauri shell** — `packages/landing` doubles as the mobile app shell;
   CI builds debug APK + unsigned xcarchive.
 - **`scripts/`** — `install.sh`/`install-local.sh` resolve

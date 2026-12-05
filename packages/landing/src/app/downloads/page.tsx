@@ -79,7 +79,7 @@ const DownloadsPage: FC = () => {
                   target='_blank'
                   rel='noopener noreferrer'
                   className='link link-primary'>
-                  github.com/hieudoanm/hacker.news/releases ↗
+                  github.com/hieudoanm/companion.hacker.news/releases ↗
                 </a>
               </p>
             </div>

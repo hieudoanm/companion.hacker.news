@@ -34,5 +34,5 @@ pnpm --filter @hackernews/landing build   # static export → out/
 pnpm --filter @hackernews/landing test
 ```
 
-Production builds assume the GitHub Pages base path `/hacker.news` (see
+Production builds assume the GitHub Pages base path `/companion.hacker.news` (see
 `next.config.ts`); set `NEXT_PUBLIC_SITE_URL` to override the canonical origin.

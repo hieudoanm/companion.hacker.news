@@ -9,12 +9,14 @@ import {
 describe('release URLs', () => {
   it('builds release download URLs', () => {
     expect(releaseDownloadUrl('extension-browser-hacker-news-v3.crx')).toBe(
-      'https://github.com/hieudoanm/hacker.news/releases/latest/download/extension-browser-hacker-news-v3.crx',
+      'https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.crx',
     );
   });
 
   it('exposes the release page URL', () => {
-    expect(releasePageUrl).toBe('https://github.com/hieudoanm/hacker.news/releases/latest');
+    expect(releasePageUrl).toBe(
+      'https://github.com/hieudoanm/companion.hacker.news/releases/latest',
+    );
   });
 });
 

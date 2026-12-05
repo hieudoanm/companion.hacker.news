@@ -10,9 +10,10 @@ const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('hackernew
 
 const inter = Inter({ subsets: ['latin'] });
 
-const GITHUB = 'https://github.com/hieudoanm/hacker.news';
-const BASE = process.env.NODE_ENV === 'production' ? '/hacker.news' : '';
-const LOGO = process.env.NODE_ENV === 'production' ? '/hacker.news/logo.svg' : '/logo.svg';
+const GITHUB = 'https://github.com/hieudoanm/companion.hacker.news';
+const BASE = process.env.NODE_ENV === 'production' ? '/companion.hacker.news' : '';
+const LOGO =
+  process.env.NODE_ENV === 'production' ? '/companion.hacker.news/logo.svg' : '/logo.svg';
 const NAV_LINKS = [
   { label: 'Posts', href: '/posts/', icon: 'newspaper' },
   { label: 'API', href: '/swagger/', icon: 'code' },
@@ -114,10 +115,10 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
           type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
-        <Navbar name='hacker.news' logoSrc={LOGO} links={NAV_LINKS} githubUrl={GITHUB} />
+        <Navbar name='companion.hacker.news' logoSrc={LOGO} links={NAV_LINKS} githubUrl={GITHUB} />
         <main className='flex-1'>{children}</main>
         <Footer
-          name='hacker.news'
+          name='companion.hacker.news'
           tagline='Sign-in beautifier & top posts · MIT'
           githubUrl={GITHUB}
         />

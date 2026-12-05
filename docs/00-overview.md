@@ -1,6 +1,6 @@
 # 00 — Overview
 
-Product vision and scope for `hacker.news`.
+Product vision and scope for `companion.hacker.news`.
 
 - **What it is:** a toolbox for news.ycombinator.com — (1) **Sign-in
   Beautifier**, a browser extension restyling the login/forgot pages;

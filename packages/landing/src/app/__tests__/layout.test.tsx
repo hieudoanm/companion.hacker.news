@@ -18,7 +18,7 @@ describe('RootLayout', () => {
         <p>content</p>
       </RootLayout>,
     );
-    expect(screen.getAllByText('hacker.news').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('companion.hacker.news').length).toBeGreaterThan(0);
     expect(screen.getByText(/Sign-in beautifier/)).toBeInTheDocument();
   });
 });

@@ -4,7 +4,13 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { FC, MouseEventHandler } from 'react';
 import type { IconType } from 'react-icons';
-import { PiCode, PiDownloadSimple, PiGithubLogo, PiNewspaper } from 'react-icons/pi';
+import {
+  PiBookOpenText,
+  PiCode,
+  PiDownloadSimple,
+  PiGithubLogo,
+  PiNewspaper,
+} from 'react-icons/pi';
 import ThemeToggle from '@/components/molecules/ThemeToggle';
 
 export interface NavLink {
@@ -27,6 +33,7 @@ interface NavbarProps {
 }
 
 const NAV_ICONS: Record<string, IconType> = {
+  book: PiBookOpenText,
   newspaper: PiNewspaper,
   code: PiCode,
   download: PiDownloadSimple,

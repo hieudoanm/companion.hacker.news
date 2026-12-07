@@ -1,4 +1,4 @@
-# companion.hacker.news — Product Specification
+# Hacker News Companion — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap

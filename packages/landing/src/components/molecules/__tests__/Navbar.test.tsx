@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import Navbar from '../Navbar';
 
 const props = {
-  name: 'companion.hacker.news',
+  name: 'Hacker News Companion',
   logoSrc: '/logo.svg',
   links: [
     { label: 'Posts', href: '/posts/' },
@@ -15,7 +15,7 @@ const props = {
 describe('Navbar', () => {
   it('renders the brand and nav links', () => {
     render(<Navbar {...props} />);
-    expect(screen.getByRole('link', { name: /companion\.hacker\.news/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Hacker News Companion/i })).toHaveAttribute(
       'href',
       '/',
     );

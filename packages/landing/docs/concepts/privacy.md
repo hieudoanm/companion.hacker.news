@@ -5,7 +5,7 @@ order: 21
 
 # Privacy
 
-Every surface of companion.hacker.news is local or public-data only.
+Every surface of Hacker News Companion is local or public-data only.
 
 ## Browser extension
 

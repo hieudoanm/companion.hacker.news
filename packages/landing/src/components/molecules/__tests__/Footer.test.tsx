@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import Footer from '../Footer';
 
 const props = {
-  name: 'companion.hacker.news',
+  name: 'Hacker News Companion',
   tagline: 'Sign-in beautifier & top posts · MIT',
   githubUrl: 'https://github.com/hieudoanm/companion.hacker.news',
 };
@@ -11,7 +11,7 @@ const props = {
 describe('Footer', () => {
   it('renders name, tagline, and footer nav links', () => {
     render(<Footer {...props} />);
-    expect(screen.getByText(/companion\.hacker\.news/)).toBeInTheDocument();
+    expect(screen.getByText(/Hacker News Companion/)).toBeInTheDocument();
     expect(screen.getByText(/sign-in beautifier/i)).toBeInTheDocument();
     const nav = screen.getByRole('navigation', { name: 'Footer' });
     expect(nav).toBeInTheDocument();

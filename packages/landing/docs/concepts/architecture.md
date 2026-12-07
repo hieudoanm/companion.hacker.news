@@ -5,7 +5,7 @@ order: 20
 
 # Architecture
 
-companion.hacker.news is one repo, three surfaces: a browser extension, a
+Hacker News Companion is one repo, three surfaces: a browser extension, a
 static site (posts + API docs), and Tauri mobile shells.
 
 ## Browser extension

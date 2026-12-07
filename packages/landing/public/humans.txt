@@ -1,5 +1,5 @@
 /* TEAM */
-Site: Hacker News tools
+Site: Hacker News Companion
 Author: Hieu Doan
 Twitter: @hieudoanm
 GitHub: https://github.com/hieudoanm

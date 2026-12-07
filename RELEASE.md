@@ -1,4 +1,4 @@
-## hacker.news — latest build
+## Hacker News Companion — latest build
 
 Hacker News tools built from `master`: a browser extension that prettifies
 the sign-in pages, a static landing site, and Tauri mobile apps.

@@ -3,12 +3,12 @@ title: Documentation
 order: 0
 ---
 
-# companion.hacker.news documentation
+# Hacker News Companion documentation
 
-`companion.hacker.news` is a Hacker News companion: a browser extension
-(**HN Sign-in Beautifier**) that restyles the bare-bones login and
-password-reset pages, a **Posts** section with live top/new/best/ask
-lists, a documented **API**, and Android/iOS apps.
+Hacker News Companion is a browser extension and top-posts site for
+Hacker News: **HN Sign-in Beautifier** restyles the bare-bones login and
+password-reset pages, a **Posts** section serves live top/new/best/ask
+lists, a documented **API**, and Android/iOS apps wrap the site.
 
 ## Sections
 

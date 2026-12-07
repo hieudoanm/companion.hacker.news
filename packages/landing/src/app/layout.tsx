@@ -116,10 +116,10 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
           type='application/ld+json'
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
-        <Navbar name='companion.hacker.news' logoSrc={LOGO} links={NAV_LINKS} githubUrl={GITHUB} />
+        <Navbar name='Hacker News Companion' logoSrc={LOGO} links={NAV_LINKS} githubUrl={GITHUB} />
         <main className='flex-1'>{children}</main>
         <Footer
-          name='companion.hacker.news'
+          name='Hacker News Companion'
           tagline='Sign-in beautifier & top posts · MIT'
           githubUrl={GITHUB}
         />

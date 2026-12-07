@@ -1,4 +1,4 @@
-# Hacker News
+# Hacker News Companion
 
 > A browser extension that prettifies the Hacker News login and password-reset
 > pages, plus a live mirror of the top stories via the official Hacker News API.

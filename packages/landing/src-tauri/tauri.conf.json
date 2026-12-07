@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "companion.hacker.news",
+  "productName": "Hacker News Companion",
   "version": "0.1.0",
   "identifier": "io.github.hieudoanm.companion.hacker.news",
   "build": {
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "companion.hacker.news",
+        "title": "Hacker News Companion",
         "width": 1024,
         "height": 768
       }

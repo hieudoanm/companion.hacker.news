@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Hacker News — browser extension and top posts",
-  "short_name": "Hacker News",
+  "name": "Hacker News Companion \u2014 browser extension and top posts",
+  "short_name": "HN Companion",
   "description": "A browser extension that prettifies the Hacker News login pages, plus a live mirror of the top stories.",
   "lang": "en-US",
   "dir": "ltr",

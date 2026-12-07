@@ -1,4 +1,4 @@
-# companion.hacker.news
+# Hacker News Companion
 
 [![CI](https://github.com/hieudoanm/companion.hacker.news/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.hacker.news/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -8,7 +8,7 @@ Tools for [Hacker News](https://news.ycombinator.com): a browser extension
 that prettifies the login and password-reset pages, a static site with
 downloads and a live mirror of the top posts, and Tauri mobile apps.
 
-![companion.hacker.news — Hacker News tools](assets/branding/png/og.png)
+![Hacker News Companion — Hacker News tools](assets/branding/png/og.png)
 
 **Live demo:** <https://hieudoanm.github.io/companion.hacker.news/>
 

@@ -11,7 +11,7 @@ describe('site constants', () => {
   });
 
   it('exposes name and tagline', () => {
-    expect(siteName).toBe('Hacker News');
+    expect(siteName).toBe('Hacker News Companion');
     expect(siteTagline).toContain('Hacker News');
   });
 });

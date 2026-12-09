@@ -46,6 +46,16 @@ export const browserExtensionDownloads: DownloadItem[] = [
       },
     ],
   },
+  {
+    platform: 'Safari',
+    description: 'Safari on macOS — WebExtension build.',
+    links: [
+      {
+        label: 'Safari (.zip)',
+        href: releaseDownloadUrl('extension-browser-hacker-news-safari.zip'),
+      },
+    ],
+  },
 ];
 
 export const mobileAppDownloads: DownloadItem[] = [

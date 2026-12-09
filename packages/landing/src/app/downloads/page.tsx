@@ -5,10 +5,11 @@ import {
   PiAndroidLogo,
   PiAppleLogo,
   PiBrowser,
+  PiGoogleChromeLogo,
   PiDeviceMobile,
-  PiFire,
   PiTerminal,
 } from 'react-icons/pi';
+import { FaFirefox, FaSafari } from 'react-icons/fa';
 
 import DownloadsTemplate from '@/components/templates/DownloadsTemplate';
 import type { DownloadCell } from '@/components/templates/DownloadsTemplate';
@@ -31,8 +32,9 @@ const GITHUB = repositoryUrl;
 const RELEASE_PAGE = releasePageUrl;
 
 const ICONS: Record<string, IconType> = {
-  Chromium: PiBrowser,
-  Firefox: PiFire,
+  Chromium: PiGoogleChromeLogo,
+  Firefox: FaFirefox,
+  Safari: FaSafari,
   Android: PiAndroidLogo,
   iOS: PiAppleLogo,
 };
@@ -53,12 +55,41 @@ const DownloadsPage: FC = () => {
       main={false}
       title='Downloads'
       tagline='Browser extensions and mobile apps are attached to the latest GitHub release.'
+      releaseUrl={RELEASE_PAGE}
       sections={[
         {
+          icon: PiDeviceMobile,
+          title: 'Mobile',
+          cells: mobileCells,
+          note: (
+            <div className='bg-base-200 mt-6 rounded-2xl p-6'>
+              <h3 className='text-base-content m-0 mb-2 flex items-center gap-2 text-lg'>
+                <PiDeviceMobile className='h-5 w-5' />
+                Mobile app (Tauri)
+              </h3>
+              <p className='text-base-content/60 mb-4 text-sm'>
+                The Android and iOS builds wrap this site in a Tauri shell. The project lives in{' '}
+                <code className='font-mono text-xs'>packages/landing/src-tauri</code>; initialize
+                the platform projects once, then run the dev or build targets:
+              </p>
+              <pre className='bg-neutral text-neutral-content overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm'>
+                {`pnpm --filter @hackernews/landing tauri:android:init
+pnpm --filter @hackernews/landing tauri:android:dev
+pnpm --filter @hackernews/landing tauri:ios:init
+pnpm --filter @hackernews/landing tauri:ios:build`}
+              </pre>
+              <p className='text-base-content/50 mt-4 text-sm'>
+                Android needs the Android SDK/NDK; iOS builds require macOS with Xcode. See{' '}
+                <code className='font-mono text-xs'>packages/landing/README.md</code> for details.
+              </p>
+            </div>
+          ),
+        },
+        {
           icon: PiBrowser,
-          title: 'Browser extension',
+          title: 'Browsers Extensions',
           cells: browserCells,
-          cols: 'sm:grid-cols-2',
+          dropdown: true,
           note: (
             <div className='bg-base-200 mt-6 rounded-2xl p-6'>
               <h3 className='text-base-content m-0 mb-2 flex items-center gap-2 text-lg'>
@@ -81,35 +112,6 @@ const DownloadsPage: FC = () => {
                   className='link link-primary'>
                   github.com/hieudoanm/companion.hacker.news/releases ↗
                 </a>
-              </p>
-            </div>
-          ),
-        },
-        {
-          icon: PiDeviceMobile,
-          title: 'Mobile app',
-          cells: mobileCells,
-          cols: 'sm:grid-cols-2',
-          note: (
-            <div className='bg-base-200 mt-6 rounded-2xl p-6'>
-              <h3 className='text-base-content m-0 mb-2 flex items-center gap-2 text-lg'>
-                <PiDeviceMobile className='h-5 w-5' />
-                Mobile app (Tauri)
-              </h3>
-              <p className='text-base-content/60 mb-4 text-sm'>
-                The Android and iOS builds wrap this site in a Tauri shell. The project lives in{' '}
-                <code className='font-mono text-xs'>packages/landing/src-tauri</code>; initialize
-                the platform projects once, then run the dev or build targets:
-              </p>
-              <pre className='bg-neutral text-neutral-content overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm'>
-                {`pnpm --filter @hackernews/landing tauri:android:init
-pnpm --filter @hackernews/landing tauri:android:dev
-pnpm --filter @hackernews/landing tauri:ios:init
-pnpm --filter @hackernews/landing tauri:ios:build`}
-              </pre>
-              <p className='text-base-content/50 mt-4 text-sm'>
-                Android needs the Android SDK/NDK; iOS builds require macOS with Xcode. See{' '}
-                <code className='font-mono text-xs'>packages/landing/README.md</code> for details.
               </p>
             </div>
           ),

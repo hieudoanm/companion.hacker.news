@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest';
 import DownloadsPage from '../page';
 
 describe('DownloadsPage', () => {
-  it('renders two sections: Browser extension and Mobile app', () => {
+  it('renders two sections: Browsers Extensions and Mobile', () => {
     render(<DownloadsPage />);
     expect(screen.getByRole('heading', { name: /^downloads$/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /browser extension/i })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /^mobile app$/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /browsers extensions/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /^mobile$/i })).toBeInTheDocument();
   });
 
   it('renders download cards for Chromium, Firefox, Android, and iOS', () => {

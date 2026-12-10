@@ -21,8 +21,12 @@ describe('release URLs', () => {
 });
 
 describe('browserExtensionDownloads', () => {
-  it('covers Chromium and Firefox', () => {
-    expect(browserExtensionDownloads.map((d) => d.platform)).toEqual(['Chromium', 'Firefox']);
+  it('covers Chromium, Firefox and Safari', () => {
+    expect(browserExtensionDownloads.map((d) => d.platform)).toEqual([
+      'Chromium',
+      'Firefox',
+      'Safari',
+    ]);
   });
 
   it('links every artifact to the GitHub release', () => {

@@ -33,12 +33,13 @@ Next.js 16 static export (`output: "export"`) → GitHub Pages:
   site's API surface, spec in `public/openapi/`.
 - `/downloads/` — release assets for extension + mobile.
 
-## Mobile (`src-tauri/`)
+## Mobile (`packages/apps/mobile/tauri`)
 
-A Tauri 2 shell wraps the exported `out/` for Android/iOS — the same static
-site, no separate app codebase. CI's `tauri-build` job produces
-`hacker-news-android.apk` and `hacker-news-ios.zip`. `TAURI_BUILD=1`
-disables the Pages `basePath` for native builds.
+A Tauri 2 shell in `packages/apps/mobile/tauri` wraps the exported `out/`
+for Android/iOS — the same static site, no separate app codebase.
+`TAURI_BUILD=1` disables the Pages `basePath` for native builds. CI's
+`mobile-tauri` job produces `hacker-news-android.apk` and
+`hacker-news-ios.zip`.
 
 ## Data flow
 

@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "identifier": "io.github.hieudoanm.companion.hacker.news",
   "build": {
-    "beforeDevCommand": "pnpm dev",
+    "beforeDevCommand": "pnpm --filter @hackernews/landing dev",
     "devUrl": "http://localhost:3000",
-    "beforeBuildCommand": "TAURI_BUILD=1 pnpm build",
-    "frontendDist": "../out"
+    "beforeBuildCommand": "TAURI_BUILD=1 pnpm --filter @hackernews/landing build",
+    "frontendDist": "../../../../landing/out"
   },
   "app": {
     "windows": [

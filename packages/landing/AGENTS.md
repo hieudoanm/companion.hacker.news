@@ -7,8 +7,10 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
 - This is a Next.js 16 App Router site exported as static files (`output:
 'export'`). Keep every route compatible with static export: no API routes,
   middleware, or request-dependent rendering.
-- `src-tauri/` wraps the exported `out/` in a Tauri 2 shell for Android/iOS.
-  `TAURI_BUILD=1` disables the GitHub Pages `basePath` for native builds.
+- The Tauri 2 shell for Android/iOS lives in `packages/apps/mobile/tauri`
+  (`@hackernews/mobile`); it builds this package's `out/` via
+  `TAURI_BUILD=1 pnpm --filter @hackernews/landing build`, which disables the
+  GitHub Pages `basePath` for native builds.
 - Route modules belong in `src/app/`; reusable sections in `src/components/`;
   data transforms and site constants in `src/lib/`. Keep fetching and parsing
   out of React components where practical.
@@ -22,7 +24,7 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
   Extension artifact names must stay in sync with the Makefile in
   `packages/extensions/browsers` (`extension-browser-hacker-news-v2|v3.*`);
   mobile artifacts (`hacker-news-android.apk`, `hacker-news-ios.zip`) are produced
-  by the `tauri-build` CI job from `src-tauri/`.
+  by the `mobile-tauri` CI job from `packages/apps/mobile/tauri`.
 - Prefer Server Components. Add `'use client'` only where needed (Navbar,
   MobileDrawer, DownloadMenu, PostsClient); isolate client interactivity in the
   smallest component possible.

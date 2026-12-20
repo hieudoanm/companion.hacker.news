@@ -14,15 +14,18 @@ static files.
 
 ## Mobile app (Tauri)
 
-`src-tauri/` wraps the static export in a Tauri 2 shell for Android and iOS.
+The Tauri 2 shell lives in `packages/apps/mobile/tauri` (`@hackernews/mobile`)
+and wraps this package's static export for Android and iOS — the same site,
+no separate app codebase. `TAURI_BUILD=1` disables the Pages `basePath` for
+native builds (set automatically by the shell's `beforeBuildCommand`).
 
 ```bash
-pnpm --filter @hackernews/landing tauri:android:init   # once
-pnpm --filter @hackernews/landing tauri:android:dev    # needs Android SDK/NDK
-pnpm --filter @hackernews/landing tauri:ios:init       # once, macOS + Xcode
-pnpm --filter @hackernews/landing tauri:ios:dev
-pnpm --filter @hackernews/landing tauri:android:build  # release artifacts
-pnpm --filter @hackernews/landing tauri:ios:build
+pnpm --filter @hackernews/mobile tauri:android:init   # once
+pnpm --filter @hackernews/mobile tauri:android:dev    # needs Android SDK/NDK
+pnpm --filter @hackernews/mobile tauri:ios:init       # once, macOS + Xcode
+pnpm --filter @hackernews/mobile tauri:ios:dev
+pnpm --filter @hackernews/mobile tauri:android:build  # release artifacts
+pnpm --filter @hackernews/mobile tauri:ios:build
 ```
 
 ## Development

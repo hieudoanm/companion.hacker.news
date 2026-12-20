@@ -63,9 +63,9 @@ Checks (also run by CI and the Husky pre-commit hook):
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
-The mobile shells live in `packages/landing/src-tauri` — see
-[`packages/landing/AGENTS.md`](packages/landing/AGENTS.md) for the
-`pnpm --filter @hackernews/landing tauri:*` commands.
+The mobile Tauri shell lives in `packages/apps/mobile/tauri` — see
+[`packages/apps/mobile/tauri/AGENTS.md`](packages/apps/mobile/tauri/AGENTS.md)
+for the `pnpm --filter @hackernews/mobile tauri:*` commands.
 
 ## Documentation
 

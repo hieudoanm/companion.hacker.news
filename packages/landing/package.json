@@ -17,14 +17,6 @@
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "tauri": "tauri",
-    "tauri:dev": "tauri dev",
-    "tauri:android:init": "tauri android init",
-    "tauri:android:dev": "tauri android dev",
-    "tauri:android:build": "tauri android build",
-    "tauri:ios:init": "tauri ios init",
-    "tauri:ios:dev": "tauri ios dev",
-    "tauri:ios:build": "tauri ios build",
     "e2e:screenshots": "node e2e/screenshots.mjs"
   },
   "dependencies": {
@@ -41,7 +33,6 @@
     "@eslint/js": "10.0.1",
     "@tailwindcss/turbopack": "4.3.5",
     "@tailwindcss/typography": "0.5.20",
-    "@tauri-apps/cli": "2.13.1",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.12",

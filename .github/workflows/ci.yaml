@@ -60,41 +60,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  landing-build:
-    name: Landing - Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v6.1.1
-        with:
-          version: 12.30.1
-      - name: Set up Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Typecheck landing
-        run: pnpm --filter @hackernews/landing typecheck
-      - name: Lint landing
-        run: pnpm --filter @hackernews/landing lint
-      - name: Format check landing
-        run: pnpm --filter @hackernews/landing format:check
-      - name: Test landing (coverage)
-        run: pnpm --filter @hackernews/landing test:coverage
-      - name: Build landing
-        run: pnpm --filter @hackernews/landing build
-      - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/master'
-        uses: actions/upload-pages-artifact@v5.0.1
-        with:
-          path: packages/landing/out
-          retention-days: 1
-
   tauri-build:
     name: Tauri - Mobile (${{ matrix.platform }})
     needs: landing-build
@@ -234,17 +199,3 @@ jobs:
             --title "Hacker News tools (latest)" \
             --notes-file RELEASE.md \
             --latest
-
-  landing-deploy:
-    name: Landing - Deploy
-    needs: landing-build
-    if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1

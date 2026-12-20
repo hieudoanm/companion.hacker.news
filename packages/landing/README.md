@@ -12,8 +12,7 @@ static files.
 ## Mobile app (Tauri)
 
 The Android/iOS app is a self-contained Next.js app + Tauri 2 shell in
-`packages/apps/mobile/tauri` (`@hackernews/mobile`) — it owns the `/posts`
-reader and does **not** consume this package's `out/`. See its `AGENTS.md`.
+`packages/apps/mobile/tauri` (`@hackernews/mobile`) — it owns the story feeds (`/`, `/[type]`) and does **not** consume this package's `out/`. See its `AGENTS.md`.
 
 ```bash
 pnpm --filter @hackernews/mobile tauri:android:init   # once

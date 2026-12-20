@@ -35,7 +35,7 @@ Next.js 16 static export (`output: "export"`) → GitHub Pages:
 `@hackernews/mobile` is a self-contained Next.js app (its own `src/`,
 static export → `out/`) wrapped by a Tauri 2 shell for Android/iOS:
 
-- `/posts/` — feed picker; `/posts/[type]/` — live HN lists. `src/lib/posts.ts`
+- `/` — feed picker; `/[type]/` — live HN lists (top/new/best/ask/show/job). `src/lib/posts.ts`
   is a client for the public Hacker News Firebase API; fetching happens in
   `PostsClient` at runtime so the static export never depends on the API at
   build time.
@@ -52,7 +52,7 @@ news.ycombinator.com/login
         ▼
    bundled stylesheet + DOM rebuild → styled cards
 
-mobile app /posts/[type] page
+mobile app /[type] page
         │  PostsClient (app WebView)
         ▼
    hacker-news.firebaseio.com/v0  →  top/new/best/ask lists

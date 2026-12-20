@@ -7,7 +7,7 @@ describe('PostsPage', () => {
     render(<PostsPage />);
     expect(screen.getByRole('heading', { name: /posts on hacker news/i })).toBeInTheDocument();
     for (const type of ['top', 'new', 'best', 'ask', 'show', 'job']) {
-      const link = document.querySelector(`a[href="/posts/${type}"]`);
+      const link = document.querySelector(`a[href="/${type}"]`);
       expect(link).not.toBeNull();
     }
     expect(screen.getByText('Ask HN — questions for the community.')).toBeInTheDocument();

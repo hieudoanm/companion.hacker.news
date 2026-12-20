@@ -52,7 +52,7 @@ describe('StoryTypePage', () => {
     render(await StoryTypePage({ params: params('ask') }));
     expect(screen.getByRole('heading', { name: /ask stories/i })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: /story types/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /^top$/i })).toHaveAttribute('href', '/posts/top');
+    expect(screen.getByRole('link', { name: /^top$/i })).toHaveAttribute('href', '/top');
     await waitFor(() => expect(screen.getByText('A test story')).toBeInTheDocument());
     expect(screen.getByText('(example.com)')).toBeInTheDocument();
   });
@@ -64,8 +64,8 @@ describe('StoryTypePage', () => {
   it('generates metadata for a valid feed type', async () => {
     const meta = await generateMetadata({ params: params('ask') });
     expect(meta.title).toBe('Ask Posts');
-    expect(meta.alternates?.canonical).toContain('/posts/ask');
-    expect(meta.openGraph?.url).toContain('/posts/ask');
+    expect(meta.alternates?.canonical).toContain('/ask');
+    expect(meta.openGraph?.url).toContain('/ask');
   });
 
   it('returns empty metadata for unknown types', async () => {

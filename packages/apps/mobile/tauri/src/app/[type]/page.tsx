@@ -24,11 +24,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: `${feed.label} Posts`,
     description: `${feed.description} Live from the official Hacker News API.`,
-    alternates: { canonical: `${siteUrl}/posts/${feed.type}` },
+    alternates: { canonical: `${siteUrl}/${feed.type}` },
     openGraph: {
       title: `${feed.label} Posts | ${siteName}`,
       description: `${feed.description} Live from the official Hacker News API.`,
-      url: `${siteUrl}/posts/${feed.type}`,
+      url: `${siteUrl}/${feed.type}`,
       type: 'website',
     },
   };

@@ -5,8 +5,8 @@ export (live HN story reader) wrapped by a Tauri 2 shell for Android/iOS.
 
 ## Structure
 
-- `src/app/` — routes: `/` and `/posts/` render the feed picker;
-  `/posts/[type]/` live lists (top/new/best/ask/show/job)
+- `src/app/` — routes: `/` feed picker; `/[type]/` live lists
+  (top/new/best/ask/show/job)
 - `src/components/posts/` — `PostsClient` (client-side fetch) + `StoryTypeNav`
 - `src/components/molecules/SectionHead.tsx` — shared section header
 - `src/lib/posts.ts` — Hacker News Firebase API client (`hacker-news.firebaseio.com/v0`)

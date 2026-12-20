@@ -21,7 +21,7 @@ const StoryTypeNav: FC<{ active: StoryType }> = ({ active }) => {
         return (
           <Link
             key={feed.type}
-            href={`/posts/${feed.type}/`}
+            href={`/${feed.type}/`}
             aria-current={feed.type === active ? 'page' : undefined}
             className={`btn btn-sm gap-1.5 ${feed.type === active ? 'btn-primary' : 'btn-ghost'}`}>
             <Icon aria-hidden='true' className='h-4 w-4' />

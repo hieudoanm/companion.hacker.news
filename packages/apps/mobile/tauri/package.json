@@ -6,6 +6,16 @@
   "scripts": {
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
+    "predev": "kill-port 3100",
+    "dev": "next dev --port 3100",
+    "prebuild": "rimraf .next out",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:android:init": "tauri android init",
@@ -15,9 +25,35 @@
     "tauri:ios:dev": "tauri ios dev",
     "tauri:ios:build": "tauri ios build"
   },
+  "dependencies": {
+    "daisyui": "5.8.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "5.7.0"
+  },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@tailwindcss/turbopack": "4.3.5",
+    "@tailwindcss/typography": "0.5.20",
     "@tauri-apps/cli": "2.13.1",
-    "prettier": "3.10.3"
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "31.3.0",
+    "kill-port": "2.0.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "rimraf": "6.1.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
   },
   "author": {
     "name": "hieudoanm",

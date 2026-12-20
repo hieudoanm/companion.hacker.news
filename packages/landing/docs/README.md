@@ -5,10 +5,10 @@ order: 0
 
 # Hacker News Companion documentation
 
-Hacker News Companion is a browser extension and top-posts site for
+Hacker News Companion is a browser extension and mobile app for
 Hacker News: **HN Sign-in Beautifier** restyles the bare-bones login and
-password-reset pages, a **Posts** section serves live top/new/best/ask
-lists, a documented **API**, and Android/iOS apps wrap the site.
+password-reset pages, the Android/iOS apps serve live top/new/best/ask
+lists, a documented **API**, and the marketing site lives on GitHub Pages.
 
 ## Sections
 
@@ -18,8 +18,6 @@ lists, a documented **API**, and Android/iOS apps wrap the site.
 
 ## Site features
 
-- [Posts](/posts/) — live Hacker News front-page lists (top, new, best,
-  ask) fetched client-side from the public HN Firebase API.
 - [API](/swagger/) — interactive OpenAPI docs for the site's endpoints.
 - [Downloads](/downloads/) — browser extension packages plus the Android
   APK and iOS build.

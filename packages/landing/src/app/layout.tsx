@@ -16,7 +16,6 @@ const LOGO =
   process.env.NODE_ENV === 'production' ? '/companion.hacker.news/logo.svg' : '/logo.svg';
 const NAV_LINKS = [
   { label: 'Docs', href: '/docs/', icon: 'book' },
-  { label: 'Posts', href: '/posts/', icon: 'newspaper' },
   { label: 'API', href: '/swagger/', icon: 'code' },
   { label: 'Downloads', href: '/downloads/', icon: 'download' },
 ];

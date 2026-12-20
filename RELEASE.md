@@ -56,7 +56,7 @@ pnpm --filter @hackernews/mobile tauri:ios:build
 ### What's inside
 
 - **Extension** ([`packages/extensions/browsers`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/extensions/browsers)) — content script + MV2/MV3 manifests.
-- **Landing site** ([`packages/landing`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/landing)) — `/`, `/downloads`, `/posts`, `/swagger`.
+- **Landing site** ([`packages/landing`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/landing)) — `/`, `/downloads`, `/swagger`.
 - **Tauri shell** — [`packages/apps/mobile/tauri`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/apps/mobile/tauri) produces the mobile artifacts above.
 
 ### Documentation

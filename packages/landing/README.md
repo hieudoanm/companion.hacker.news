@@ -3,9 +3,6 @@
 Static landing site for [Hacker News](https://news.ycombinator.com) tools:
 
 - `/` — project overview
-- `/posts` — live top stories via the official Hacker News API, split by feed
-  type (`/posts/top`, `/posts/new`, `/posts/best`, `/posts/ask`, `/posts/show`,
-  `/posts/job`)
 - `/downloads` — browser extension artifacts (zip/xpi/crx) and mobile app
   builds (apk/zip) from GitHub Releases
 
@@ -14,10 +11,9 @@ static files.
 
 ## Mobile app (Tauri)
 
-The Tauri 2 shell lives in `packages/apps/mobile/tauri` (`@hackernews/mobile`)
-and wraps this package's static export for Android and iOS — the same site,
-no separate app codebase. `TAURI_BUILD=1` disables the Pages `basePath` for
-native builds (set automatically by the shell's `beforeBuildCommand`).
+The Android/iOS app is a self-contained Next.js app + Tauri 2 shell in
+`packages/apps/mobile/tauri` (`@hackernews/mobile`) — it owns the `/posts`
+reader and does **not** consume this package's `out/`. See its `AGENTS.md`.
 
 ```bash
 pnpm --filter @hackernews/mobile tauri:android:init   # once

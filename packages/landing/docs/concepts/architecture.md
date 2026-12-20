@@ -6,7 +6,7 @@ order: 20
 # Architecture
 
 Hacker News Companion is one repo, three surfaces: a browser extension, a
-static site (posts + API docs), and Tauri mobile shells.
+static marketing/docs site, and a Tauri mobile app.
 
 ## Browser extension
 
@@ -26,19 +26,22 @@ stylesheet ships inside the extension bundle.
 Next.js 16 static export (`output: "export"`) → GitHub Pages:
 
 - `/` — product page
-- `/posts/` — live HN lists. `src/lib/posts.ts` is a client for the public
-  Hacker News Firebase API; fetching happens in `PostsClient` at runtime so
-  the static export never depends on the API at build time.
 - `/swagger/` — interactive OpenAPI docs (`swagger-ui-react`) for the
   site's API surface, spec in `public/openapi/`.
 - `/downloads/` — release assets for extension + mobile.
 
-## Mobile (`packages/apps/mobile/tauri`)
+## Mobile app (`packages/apps/mobile/tauri`)
 
-A Tauri 2 shell in `packages/apps/mobile/tauri` wraps the exported `out/`
-for Android/iOS — the same static site, no separate app codebase.
-`TAURI_BUILD=1` disables the Pages `basePath` for native builds. CI's
-`mobile-tauri` job produces `hacker-news-android.apk` and
+`@hackernews/mobile` is a self-contained Next.js app (its own `src/`,
+static export → `out/`) wrapped by a Tauri 2 shell for Android/iOS:
+
+- `/posts/` — feed picker; `/posts/[type]/` — live HN lists. `src/lib/posts.ts`
+  is a client for the public Hacker News Firebase API; fetching happens in
+  `PostsClient` at runtime so the static export never depends on the API at
+  build time.
+- `src-tauri/` — Tauri v2 host; `frontendDist: ../out`, `devUrl: :3100`.
+
+CI's `mobile-tauri` job produces `hacker-news-android.apk` and
 `hacker-news-ios.zip`.
 
 ## Data flow
@@ -49,8 +52,8 @@ news.ycombinator.com/login
         ▼
    bundled stylesheet + DOM rebuild → styled cards
 
-/posts page
-        │  PostsClient (browser)
+mobile app /posts/[type] page
+        │  PostsClient (app WebView)
         ▼
    hacker-news.firebaseio.com/v0  →  top/new/best/ask lists
 ```

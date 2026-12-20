@@ -26,7 +26,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Top posts, live',
-    body: 'A mirror of the current top stories fetched client-side from the official Hacker News Firebase API — no backend required.',
+    body: 'A mirror of the current top stories in the Android and iOS apps, fetched client-side from the official Hacker News Firebase API — no backend required.',
     icon: PiNewspaper,
   },
   {
@@ -55,9 +55,14 @@ const HomePage: FC = () => {
             A better <span className='text-primary'>Hacker News</span>, one page at a time
           </>
         }
-        description='A browser extension that prettifies the login and password-reset pages, a live mirror of the top stories powered by the official Hacker News API, and Tauri mobile apps for Android and iOS.'
+        description='A browser extension that prettifies the login and password-reset pages, plus Tauri mobile apps for Android and iOS with a live mirror of the top stories via the official Hacker News API.'
         primary={{ label: 'Get the extension', href: '/downloads/', icon: PiDownloadSimple }}
-        secondary={{ label: 'Read top posts', href: '/posts/', icon: PiNewspaper }}
+        secondary={{
+          label: 'Read top posts',
+          href: 'https://news.ycombinator.com/',
+          external: true,
+          icon: PiNewspaper,
+        }}
         stats={[
           { value: '3', label: 'pages styled' },
           { value: 'MV2+V3', label: 'manifest builds' },
@@ -72,9 +77,14 @@ const HomePage: FC = () => {
       />
       <CTA
         title='Ready when you are'
-        description='Install the extension in seconds, or just browse the top posts right here.'
+        description='Install the extension in seconds, or get the mobile app for the top posts.'
         primary={{ label: 'Downloads', href: '/downloads/', icon: PiDownloadSimple }}
-        secondary={{ label: 'Top posts', href: '/posts/', icon: PiNewspaper }}
+        secondary={{
+          label: 'Top posts',
+          href: 'https://news.ycombinator.com/',
+          external: true,
+          icon: PiNewspaper,
+        }}
       />
     </>
   );

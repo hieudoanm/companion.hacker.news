@@ -26,7 +26,8 @@ The script detects your browser and installs the right build — Chromium MV3
    official Hacker News palette (`#ff6600` on `#f6f6ef`), with a brand bar
    and footnote. `/forgot` (password reset) gets the same treatment.
 
-## Try the Posts section
+## Try the mobile app
 
-Open [Posts](/posts/) — live top/new/best/ask lists fetched in the browser
-from the public Hacker News API. No account, no key.
+Build the Tauri app (`pnpm --filter @hackernews/mobile tauri:dev`) — the
+Posts section serves live top/new/best/ask lists fetched in the app from
+the public Hacker News API. No account, no key.

@@ -24,6 +24,12 @@ describe('Navbar', () => {
     expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', props.githubUrl);
   });
 
+  it('renders external links as anchors', () => {
+    render(<Navbar {...props} links={[{ label: 'HN', href: 'https://news.ycombinator.com' }]} />);
+    const link = screen.getAllByRole('link', { name: /hn/i })[0];
+    expect(link).toHaveAttribute('href', 'https://news.ycombinator.com');
+  });
+
   it('renders dropdown groups when provided', () => {
     render(
       <Navbar

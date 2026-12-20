@@ -10,7 +10,10 @@ describe('HomePage', () => {
       'href',
       '/downloads',
     );
-    expect(screen.getByRole('link', { name: /read top posts/i })).toHaveAttribute('href', '/posts');
+    expect(screen.getByRole('link', { name: /read top posts/i })).toHaveAttribute(
+      'href',
+      'https://news.ycombinator.com/',
+    );
     expect(screen.getByText(/sign-in pages, beautified/i)).toBeInTheDocument();
     expect(screen.getByText(/top posts, live/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /what’s inside/i })).toBeInTheDocument();

@@ -17,16 +17,13 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
 - `src/lib/site.ts` holds the site name, repository URL, and deployment URL.
   Keep `NEXT_PUBLIC_SITE_URL` support intact and avoid hard-coded production
   origins in components or metadata.
-- `src/lib/posts.ts` is the Hacker News Firebase API client
-  (`https://hacker-news.firebaseio.com/v0`). `/posts` fetches client-side in
-  `PostsClient` so the static export never depends on the API at build time.
 - `src/lib/downloads.ts` maps release artifact names to GitHub Releases URLs.
   Extension artifact names must stay in sync with the Makefile in
   `packages/extensions/browsers` (`extension-browser-hacker-news-v2|v3.*`);
   mobile artifacts (`hacker-news-android.apk`, `hacker-news-ios.zip`) are produced
   by the `mobile-tauri` CI job from `packages/apps/mobile/tauri`.
 - Prefer Server Components. Add `'use client'` only where needed (Navbar,
-  MobileDrawer, DownloadMenu, PostsClient); isolate client interactivity in the
+  MobileDrawer, DownloadMenu); isolate client interactivity in the
   smallest component possible.
 - Keep production source files at or below 200 lines where practical. Split
   sections, data transforms, or shared controls instead of page-sized

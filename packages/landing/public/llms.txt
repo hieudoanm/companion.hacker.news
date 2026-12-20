@@ -1,14 +1,12 @@
 # Hacker News Companion
 
 > A browser extension that prettifies the Hacker News login and password-reset
-> pages, plus a live mirror of the top stories via the official Hacker News API.
+> pages, plus Tauri mobile apps (Android/iOS) with a live mirror of the top
+> stories via the official Hacker News API.
 
 ## Pages
 
 - [Home](/): Project overview and feature highlights.
-- [Top Posts](/posts): The current top stories on Hacker News, fetched
-  client-side from the official Firebase API
-  (https://github.com/HackerNews/API).
 - [Downloads](/downloads): Browser extension artifacts (zip/xpi/crx) for
   Chromium and Firefox, attached to GitHub Releases.
 

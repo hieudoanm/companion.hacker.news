@@ -86,6 +86,19 @@ describe('DocsSearch', () => {
     expect(push).toHaveBeenCalledWith('/docs/concepts/privacy/');
   });
 
+  it('moves the active result with ArrowUp and ArrowDown', async () => {
+    await renderSearch();
+    const input = screen.getByRole('searchbox', { name: /search docs/i });
+    fireEvent.change(input, { target: { value: 'privacy' } });
+    await waitFor(() => expect(screen.getByText('Privacy')).toBeInTheDocument());
+
+    fireEvent.keyDown(input, { key: 'ArrowUp' });
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    fireEvent.keyDown(input, { key: 'ArrowDown' });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(push).toHaveBeenCalled();
+  });
+
   it('closes the panel on Escape and outside clicks', async () => {
     await renderSearch();
     const input = screen.getByRole('searchbox', { name: /search docs/i });

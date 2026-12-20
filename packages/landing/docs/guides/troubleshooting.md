@@ -26,9 +26,9 @@ there's no remote CSS, so a half-styled page usually means:
 - Hacker News changed their markup — the injector targets their login
   form structure; check for an extension update.
 
-## Posts page is empty or fails to load
+## Posts feed is empty or fails to load
 
-`/posts` fetches client-side from the public HN Firebase API
+The Posts feed in the mobile app fetches client-side from the public HN Firebase API
 (`hacker-news.firebaseio.com`). Empty lists usually mean:
 
 - no network access to firebaseio.com (corporate firewall, DNS filter),

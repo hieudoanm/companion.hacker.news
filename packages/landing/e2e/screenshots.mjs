@@ -39,7 +39,6 @@ const BASE_PATH = '/companion.hacker.news';
 
 const PAGES = [
   { path: '/', name: 'home' },
-  { path: '/posts', name: 'posts' },
   { path: '/swagger', name: 'swagger' },
   { path: '/downloads', name: 'downloads' },
 ];

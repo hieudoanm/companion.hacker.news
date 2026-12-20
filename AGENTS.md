@@ -11,7 +11,7 @@ companion.hacker.news/
 │   │   └── browsers/        # Browser extension (MV2 + MV3) — prettifies HN sign-in pages
 │   ├── apps/
 │   │   └── mobile/tauri/    # Tauri 2 shell wrapping the landing export (Android/iOS)
-│   └── landing/             # Next.js static site — home, /downloads, /posts
+│   └── landing/             # Next.js static site — home, /downloads, /docs, /swagger
 ```
 
 ## Commands

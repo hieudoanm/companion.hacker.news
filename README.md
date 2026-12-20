@@ -5,8 +5,8 @@
 Topics: `hacker-news`, `browser-extension`, `nextjs`, `tauri`
 
 Tools for [Hacker News](https://news.ycombinator.com): a browser extension
-that prettifies the login and password-reset pages, a static site with
-downloads and a live mirror of the top posts, and Tauri mobile apps.
+that prettifies the login and password-reset pages, Tauri mobile apps with a
+live mirror of the top posts, and a static site with downloads and API docs.
 
 ![Hacker News Companion — Hacker News tools](assets/branding/png/og.png)
 
@@ -18,10 +18,10 @@ downloads and a live mirror of the top posts, and Tauri mobile apps.
   `news.ycombinator.com/login`, `/forgot`, and `/forget` with the official
   orange-on-paper theme, card layout, and a light/dark/auto theme toggle.
   Pure presentational content script: no network requests, no remote code.
-- **Landing site** — static Next.js export with `/downloads`, a live `/posts`
-  mirror (top/new/best stories), and `/swagger` API docs, deployed to GitHub
-  Pages.
-- **Mobile apps** — the landing site wrapped in a Tauri shell; CI publishes a
+- **Landing site** — static Next.js export with `/downloads` and `/swagger`
+  API docs, deployed to GitHub Pages.
+- **Mobile apps** — a self-contained Next.js posts reader wrapped in a Tauri
+  shell; CI publishes a
   debug Android APK and an unsigned iOS `.xcarchive` to the rolling `latest`
   release.
 

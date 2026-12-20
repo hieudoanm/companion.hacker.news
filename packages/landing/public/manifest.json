@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Hacker News Companion \u2014 browser extension and top posts",
+  "name": "Hacker News Companion \u2014 browser extension",
   "short_name": "HN Companion",
-  "description": "A browser extension that prettifies the Hacker News login pages, plus a live mirror of the top stories.",
+  "description": "A browser extension that prettifies the Hacker News login and password-reset pages.",
   "lang": "en-US",
   "dir": "ltr",
   "start_url": "/",
@@ -35,12 +35,6 @@
     }
   ],
   "shortcuts": [
-    {
-      "name": "Top Posts",
-      "short_name": "Posts",
-      "description": "Read the current top stories on Hacker News.",
-      "url": "/posts/"
-    },
     {
       "name": "Downloads",
       "short_name": "Download",

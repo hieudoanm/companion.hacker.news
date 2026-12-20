@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import CTA from '../CTA';
 import Features from '../Features';
 import Hero from '../Hero';
-import SectionHead from '../SectionHead';
 import { PiStar } from 'react-icons/pi';
 
 describe('Hero', () => {
@@ -25,6 +24,19 @@ describe('Hero', () => {
     );
     expect(screen.getByText('1')).toBeInTheDocument();
     expect(screen.getByText('one')).toBeInTheDocument();
+  });
+
+  it('renders hash links as plain anchors', () => {
+    render(
+      <Hero
+        title='Hello'
+        description='desc'
+        primary={{ label: 'Go', href: '/go' }}
+        secondary={{ label: 'Features', href: '#features' }}
+        stats={[]}
+      />,
+    );
+    expect(screen.getByRole('link', { name: /features/i })).toHaveAttribute('href', '#features');
   });
 });
 
@@ -56,13 +68,5 @@ describe('CTA', () => {
     expect(screen.getByRole('heading', { name: /ready/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /start/i })).toHaveAttribute('href', '/start');
     expect(screen.getByRole('link', { name: /docs/i })).toHaveAttribute('href', '#docs');
-  });
-});
-
-describe('SectionHead', () => {
-  it('renders title and description', () => {
-    render(<SectionHead title='Head' description='Sub copy' />);
-    expect(screen.getByRole('heading', { name: /head/i })).toBeInTheDocument();
-    expect(screen.getByText('Sub copy')).toBeInTheDocument();
   });
 });

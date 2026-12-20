@@ -1,29 +1,36 @@
 # AGENTS.md — @hackernews/mobile
 
-Tauri 2 shell that wraps the `@hackernews/landing` static export for
-Android/iOS — the same site, no separate app codebase.
+The Hacker News Companion mobile app: a self-contained Next.js 16 static
+export (live HN story reader) wrapped by a Tauri 2 shell for Android/iOS.
 
 ## Structure
 
-- `src-tauri/` — Tauri v2 host (`hacker-news` crate); `gen/` and `target/`
-  are generated/gitignored
-- `tauri.conf.json` — `frontendDist: ../../../../landing/out`,
-  `devUrl: http://localhost:3000`; `beforeDevCommand` runs
-  `pnpm --filter @hackernews/landing dev`, `beforeBuildCommand` runs
-  `TAURI_BUILD=1 pnpm --filter @hackernews/landing build` (drops the Pages
-  `basePath` for native builds)
+- `src/app/` — routes: `/` and `/posts/` render the feed picker;
+  `/posts/[type]/` live lists (top/new/best/ask/show/job)
+- `src/components/posts/` — `PostsClient` (client-side fetch) + `StoryTypeNav`
+- `src/components/molecules/SectionHead.tsx` — shared section header
+- `src/lib/posts.ts` — Hacker News Firebase API client (`hacker-news.firebaseio.com/v0`)
+- `src/lib/site.ts` — app name/URL constants
+- `src-tauri/` — Tauri v2 host (`hacker-news` crate); `gen/` is committed,
+  `target/` is gitignored
+- `public/` — PWA assets (manifest, icons)
 
 ## Commands
 
 ```bash
-pnpm --filter @hackernews/mobile tauri:dev             # shell against landing :3000
-pnpm --filter @hackernews/mobile tauri:android:{init,dev,build}  # SDK + NDK
-pnpm --filter @hackernews/mobile tauri:ios:{init,dev,build}      # macOS + Xcode
+pnpm dev                  # Next dev on :3100 (matches tauri devUrl)
+pnpm build                # static export -> out/
+pnpm tauri:dev            # Tauri shell against the dev server
+pnpm tauri:android:{init,dev,build}  # requires Android SDK + NDK
+pnpm tauri:ios:{init,dev,build}      # requires macOS + Xcode
+pnpm lint && pnpm typecheck && pnpm test
 ```
 
 ## Conventions
 
-- There is no frontend code here — this package only owns the native shell.
-  UI changes belong in `packages/landing`.
-- CI (`.github/workflows/ci-mobile.yaml`) builds `hacker-news-android.apk`
-  and `hacker-news-ios.zip` from this directory.
+- Fetching happens client-side in `PostsClient` — the static export never
+  depends on the HN API at build time.
+- No base path: `frontendDist: ../out`, `devUrl: http://localhost:3100`.
+- The marketing site lives in `packages/landing`; do not import from it —
+  shared-looking code (theme, fonts) is intentionally duplicated.
+- iOS CI produces an unsigned xcarchive; signing secrets are never committed.

@@ -12,6 +12,14 @@ live mirror of the top posts, and a static site with downloads and API docs.
 
 **Live demo:** <https://hieudoanm.github.io/companion.hacker.news/>
 
+## Screenshots
+
+![Posts](packages/landing/screenshots/01-posts.png)
+
+|                                                                  |                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------- |
+| ![Swagger API docs](packages/landing/screenshots/02-swagger.png) | ![Landing](packages/landing/screenshots/00-home.png) |
+
 ## Features
 
 - **Sign-in Beautifier extension** — Manifest V2 + V3 builds that restyle

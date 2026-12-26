@@ -14,6 +14,8 @@ live mirror of the top posts, and a static site with downloads and API docs.
 
 ## Screenshots
 
+![Hacker News Companion in action — the sign-in page restyled into the orange-on-paper card layout, with theme toggle](assets/demo/hacker-news-companion-demo.gif)
+
 ![Posts](packages/landing/screenshots/01-posts.png)
 
 |                                                                  |                                                      |

@@ -61,6 +61,7 @@ jobs:
             exit 1
           fi
           gh run download "${run_id}" --name 'browser-extension' --dir dist/browser
+          gh run download "${run_id}" --name 'browser-extension-safari' --dir dist/browser
       - name: Delete existing latest release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

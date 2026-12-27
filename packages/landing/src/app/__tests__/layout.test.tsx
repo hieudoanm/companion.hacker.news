@@ -19,6 +19,6 @@ describe('RootLayout', () => {
       </RootLayout>,
     );
     expect(screen.getAllByText('Hacker News Companion').length).toBeGreaterThan(0);
-    expect(screen.getByText(/Sign-in beautifier/)).toBeInTheDocument();
+    expect(screen.getByText(/Browser extension/)).toBeInTheDocument();
   });
 });

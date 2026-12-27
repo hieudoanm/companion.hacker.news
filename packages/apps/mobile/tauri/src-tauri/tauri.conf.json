@@ -4,9 +4,9 @@
   "version": "0.0.1",
   "identifier": "io.github.hieudoanm.companion.hacker.news",
   "build": {
-    "beforeDevCommand": "pnpm --filter @hackernews/mobile dev",
+    "beforeDevCommand": "pnpm --filter @hacker.news.companion/mobile dev",
     "devUrl": "http://localhost:3100",
-    "beforeBuildCommand": "pnpm --filter @hackernews/mobile build",
+    "beforeBuildCommand": "pnpm --filter @hacker.news.companion/mobile build",
     "frontendDist": "../out"
   },
   "app": {

@@ -91,7 +91,7 @@ const JSON_LD = {
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'Hacker News Sign-in Beautifier',
+      name: 'Hacker News Companion',
       applicationCategory: 'BrowserApplication',
       description:
         'Browser extension that prettifies the Hacker News login and password-reset pages.',
@@ -119,7 +119,7 @@ const RootLayout: FC<{ children: ReactNode }> = ({ children }) => {
         <main className='flex-1'>{children}</main>
         <Footer
           name='Hacker News Companion'
-          tagline='Sign-in beautifier & top posts · MIT'
+          tagline='Browser extension & top posts · MIT'
           githubUrl={GITHUB}
         />
       </body>

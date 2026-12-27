@@ -1,13 +1,13 @@
 {
-  "name": "@hackernews/browser",
+  "name": "@hacker.news.companion/browser",
   "version": "0.0.1",
   "private": true,
-  "description": "Browser extension: prettify Hacker News login and password-reset pages",
+  "description": "Hacker News Companion browser extension — prettify Hacker News login and password-reset pages with a floating in-page control widget.",
   "scripts": {
     "sync": "make sync",
     "build": "make build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --coverage",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",

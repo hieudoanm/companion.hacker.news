@@ -11,15 +11,16 @@ static marketing/docs site, and a Tauri mobile app.
 ## Browser extension
 
 The smallest of the three — a single content script that injects a
-stylesheet and rebuilds the login/forgot pages into cards.
+stylesheet, rebuilds the login/forgot/forget pages into cards, and mounts a
+floating widget for quick actions and theme control.
 
-| Piece            | Role                                                                                                            |
-| ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| `content` script | Matches `news.ycombinator.com/login` + `/forgot`, injects bundled CSS, restructures the DOM into centered cards |
-| `manifest v2/v3` | Two builds from one source — MV3 for Chrome/Edge/Firefox ≥ 109, MV2 for legacy                                  |
+| Piece            | Role                                                                                                                        |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `content` script | Matches `news.ycombinator.com/login` + `/forgot` + `/forget`, injects bundled CSS, restructures the DOM into centered cards |
+| `manifest v2/v3` | Two builds from one source — MV3 for Chrome/Edge/Firefox ≥ 109, MV2 for legacy                                              |
 
 No background worker, no popup, no network requests, no remote code — the
-stylesheet ships inside the extension bundle.
+stylesheet and widget ship inside the extension bundle.
 
 ## Landing site (`packages/landing`)
 
@@ -32,7 +33,7 @@ Next.js 16 static export (`output: "export"`) → GitHub Pages:
 
 ## Mobile app (`packages/apps/mobile/tauri`)
 
-`@hackernews/mobile` is a self-contained Next.js app (its own `src/`,
+`@hacker.news.companion/mobile` is a self-contained Next.js app (its own `src/`,
 static export → `out/`) wrapped by a Tauri 2 shell for Android/iOS:
 
 - `/` — feed picker; `/[type]/` — live HN lists (top/new/best/ask/show/job). `src/lib/posts.ts`
@@ -60,6 +61,6 @@ mobile app /[type] page
 
 ## Permissions surface
 
-- Host permissions: `news.ycombinator.com` only (the two auth paths).
+- Host permissions: `news.ycombinator.com` only (the three auth paths).
 - No `downloads`, `storage`, or `tabs` usage — the extension is purely
   presentational.

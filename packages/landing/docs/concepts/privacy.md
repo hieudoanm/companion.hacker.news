@@ -12,9 +12,12 @@ Every surface of Hacker News Companion is local or public-data only.
 - **Zero network requests** — the stylesheet is bundled; nothing is
   fetched, sent, or logged anywhere.
 - **No remote code** — all CSS/JS ships inside the extension package.
-- **No storage** — no cookies, no `storage` API usage, no identifiers.
-- **Two URLs only** — the content script matches `/login` and `/forgot` on
-  news.ycombinator.com; it cannot see or modify any other page.
+- **No extension storage API** — no cookies, no `chrome.storage` usage, no
+  identifiers. The optional theme preference is kept in page-local
+  `localStorage` on news.ycombinator.com.
+- **Three URLs only** — the content script matches `/login`, `/forgot`,
+  and `/forget` on news.ycombinator.com; it cannot see or modify any other
+  page.
 
 ## Posts feed (mobile app)
 
@@ -30,5 +33,6 @@ same public-data fetches, same zero telemetry.
 
 ## Downloads folder / data stored
 
-Nothing. The extension stores no state at all; the site stores nothing
-beyond standard browser cache.
+The extension stores only the optional light/dark/auto theme preference in
+page-local `localStorage`; the site stores nothing beyond standard browser
+cache.

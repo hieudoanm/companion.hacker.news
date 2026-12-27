@@ -1,7 +1,7 @@
-# AGENTS.md — @hackernews/mobile
+# AGENTS.md — @hacker.news.companion/mobile
 
-The Hacker News Companion mobile app: a self-contained Next.js 16 static
-export (live HN story reader) wrapped by a Tauri 2 shell for Android/iOS.
+The Hacker News Companion mobile app: a self-contained Next.js 16 static export
+(live HN story reader) wrapped by a Tauri 2 shell for Android/iOS.
 
 ## Structure
 
@@ -9,7 +9,8 @@ export (live HN story reader) wrapped by a Tauri 2 shell for Android/iOS.
   (top/new/best/ask/show/job)
 - `src/components/posts/` — `PostsClient` (client-side fetch) + `StoryTypeNav`
 - `src/components/molecules/SectionHead.tsx` — shared section header
-- `src/lib/posts.ts` — Hacker News Firebase API client (`hacker-news.firebaseio.com/v0`)
+- `src/lib/posts.ts` — Hacker News Firebase API client
+  (`hacker-news.firebaseio.com/v0`)
 - `src/lib/site.ts` — app name/URL constants
 - `src-tauri/` — Tauri v2 host (`hacker-news` crate); `gen/` is committed,
   `target/` is gitignored

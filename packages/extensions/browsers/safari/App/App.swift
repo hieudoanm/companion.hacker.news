@@ -4,7 +4,7 @@ import SwiftUI
 struct HackerNewsApp: App {
     var body: some Scene {
         Settings {
-            Text("Hacker News Sign-in Beautifier is enabled in Safari → Settings → Extensions.")
+            Text("Hacker News Companion is enabled in Safari → Settings → Extensions.")
                 .padding()
         }
     }

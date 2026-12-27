@@ -7,8 +7,8 @@ order: 12
 
 ## The login page still looks default
 
-- **Wrong URL** — the extension only matches `/login` and `/forgot` on
-  `news.ycombinator.com`. Other HN pages are intentionally untouched.
+- **Wrong URL** — the extension only matches `/login`, `/forgot`, and `/forget`
+  on `news.ycombinator.com`. Other HN pages are intentionally untouched.
 - **Page needs a reload** — content scripts inject at page load; refresh
   after installing or updating.
 - **Extension disabled** — check `chrome://extensions` /
@@ -18,7 +18,7 @@ order: 12
 
 ## Styles look broken or half-applied
 
-The beautifier rebuilds the page DOM and injects its own stylesheet —
+The extension rebuilds the page DOM and injects its own stylesheet —
 there's no remote CSS, so a half-styled page usually means:
 
 - another extension or user stylesheet is overriding it — try a private

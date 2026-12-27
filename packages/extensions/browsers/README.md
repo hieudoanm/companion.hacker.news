@@ -1,4 +1,4 @@
-# Hacker News Sign-in Beautifier
+# Hacker News Companion
 
 A browser extension that prettifies the bare-bones
 [Hacker News](https://news.ycombinator.com) **login** (`/login`) and
@@ -12,13 +12,15 @@ subtle dark mode.
 - Rebuilds the page into centered cards: one for _Login_, one for
   _Create Account_, and the _Reset your password_ form on `/forgot`.
 - Adds a small brand bar and footnote; no network requests, no remote code.
+- Exposes quick actions and the auto/light/dark theme control in a floating
+  in-page widget, so there is no toolbar popup.
 
 ## Build
 
 ```bash
 pnpm install                 # from the repo root
-pnpm --filter @hackernews/browser build     # tsc typecheck + esbuild bundle + dist/
-pnpm --filter @hackernews/browser package   # also produces download/*.zip + *.xpi + *.crx
+pnpm --filter @hacker.news.companion/browser build     # tsc typecheck + esbuild bundle + dist/
+pnpm --filter @hacker.news.companion/browser package   # also produces download/*.zip + *.xpi + *.crx
 ```
 
 `dist/v3/` is the Manifest V3 build (Chrome, Edge, Firefox ≥ 109). `dist/v2/` is
@@ -34,8 +36,11 @@ the Manifest V2 build for older browsers.
 ## Test
 
 ```bash
-pnpm --filter @hackernews/browser test
-pnpm --filter @hackernews/browser test:coverage
-pnpm --filter @hackernews/browser lint
-pnpm --filter @hackernews/browser typecheck
+pnpm --filter @hacker.news.companion/browser test
+pnpm --filter @hacker.news.companion/browser test:coverage
+pnpm --filter @hacker.news.companion/browser lint
+pnpm --filter @hacker.news.companion/browser typecheck
 ```
+
+Tests use Vitest + jsdom with v8 coverage enabled and 80% thresholds. Test files
+live in a `__tests__/` directory beside the unit they cover.

@@ -5,16 +5,22 @@ Scope: `packages/extensions/browsers/**`. Follow the repository-level `AGENTS.md
 ## Structure
 
 - `src/content/index.ts` — entry point: `beautify()` regroups the bare HN markup
-  (`<b>` headings + forms + links) into cards and injects the top bar (with
-  theme toggle), shell, and footnote. Theme preference persists in
-  `localStorage` under `hn-beautify-theme` (`auto`/`light`/`dark`). Keep DOM
+  (`<b>` headings + forms + links) into cards and injects the top bar, shell,
+  and footnote, then mounts the floating companion widget. Keep DOM
   manipulation here thin and idempotent (`data-hn-beautified` guard).
 - `src/content/pages.ts` — target-page detection (`isTargetUrl`): only
   `news.ycombinator.com/login`, `/forgot`, and `/forget`.
 - `src/content/styles.ts` — injected stylesheet (`HN_CSS`) using the official
   Hacker News palette (`#ff6600` orange, `#f6f6ef` paper) plus a
-  `prefers-color-scheme: dark` variant and a manual `data-theme` override for
-  the toggle.
+  `prefers-color-scheme: dark` variant and a manual `data-theme` override.
+- `src/features/theme/theme.ts` — auto/light/dark theme state. Theme preference
+  persists in `localStorage` under `hn-beautify-theme`; keep the key stable for
+  existing users.
+- `src/features/floating-widget/widget.ts` — generic Shadow DOM floating widget
+  (back-to-top/refresh quick actions, primary action, toggles, status). There
+  is no toolbar popup because the widget exposes controls in-page.
+- Tests live in a `__tests__/` directory beside the unit they cover
+  (for example `src/features/theme/__tests__/theme.test.ts`).
 
 ## Conventions
 
@@ -26,15 +32,17 @@ Scope: `packages/extensions/browsers/**`. Follow the repository-level `AGENTS.md
   the landing site's `/downloads` page links to these names on GitHub Releases.
 - The extension must not make network requests or load remote scripts; it is a
   pure presentational content script.
+- Use the `@/` import alias for `src/` modules rather than relative parent
+  imports; the alias is configured in `tsconfig.json` and Vitest.
 
 ## Validation
 
 ```bash
-pnpm --filter @hackernews/browser typecheck
-pnpm --filter @hackernews/browser lint
-pnpm --filter @hackernews/browser test
-pnpm --filter @hackernews/browser build
-pnpm --filter @hackernews/browser package   # when touching manifests/packaging
+pnpm --filter @hacker.news.companion/browser typecheck
+pnpm --filter @hacker.news.companion/browser lint
+pnpm --filter @hacker.news.companion/browser test
+pnpm --filter @hacker.news.companion/browser build
+pnpm --filter @hacker.news.companion/browser package   # when touching manifests/packaging
 ```
 
 Keep test coverage at or above 80%. Do not commit `dist/`, `.build/`, `download/`, or `coverage/` output.

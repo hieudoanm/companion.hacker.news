@@ -1,22 +1,30 @@
 # 06 — API Specification
 
-## Site routes
+## Landing site routes
 
-| Route          | Content                                             |
-| -------------- | --------------------------------------------------- |
-| `/`            | Home                                                |
-| `/downloads`   | Extension install page                              |
-| `/posts`       | Live HN story mirror (top/new/best)                 |
-| `/swagger`     | OpenAPI UI for `openapi/companion.hacker.news.yaml` |
-| `/sitemap.xml` | Generated sitemap                                   |
+| Route               | Content                                             |
+| ------------------- | --------------------------------------------------- |
+| `/`                 | Home                                                |
+| `/downloads`        | Browser extension and mobile app downloads          |
+| `/docs`             | Product documentation                               |
+| `/swagger`          | OpenAPI UI for `openapi/companion.hacker.news.yaml` |
+| `/api/search-index` | Static JSON search index for docs                   |
+| `/sitemap.xml`      | Static sitemap                                      |
+
+## Mobile routes
+
+| Route     | Content                                   |
+| --------- | ----------------------------------------- |
+| `/`       | Story-feed picker                         |
+| `/[type]` | Live top/new/best/ask/show/job story list |
 
 ## Data source
 
-`/posts` reads the public Hacker News API (Firebase
-`hacker-news.firebaseio.com` / Algolia `hn.algolia.com`) — read-only,
-unauthenticated.
+The mobile reader uses the public Hacker News Firebase API
+(`hacker-news.firebaseio.com/v0`) — read-only and unauthenticated. Fetching
+happens client-side in the app WebView.
 
 ## Extension surface
 
-Content script only; no externally reachable API. Theme preference in
-`chrome.storage.sync`.
+Content script only; no externally reachable API. Theme preference is kept in
+page-local `localStorage` on news.ycombinator.com.

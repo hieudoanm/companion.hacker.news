@@ -1,8 +1,8 @@
 {
-  "name": "@hacker-news/workspace",
+  "name": "@hacker.news.companion/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "Hacker News tools: browser extension and landing site",
+  "description": "Hacker News Companion: browser extension, landing site, and mobile app",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",
@@ -23,10 +23,10 @@
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
     "format:check": "turbo run format:check",
-    "extension:build": "pnpm --filter @hackernews/browser build",
-    "extension:package": "pnpm --filter @hackernews/browser package",
-    "landing:build": "pnpm --filter @hackernews/landing build",
-    "landing:dev": "pnpm --filter @hackernews/landing dev",
+    "extension:build": "pnpm --filter @hacker.news.companion/browser build",
+    "extension:package": "pnpm --filter @hacker.news.companion/browser package",
+    "landing:build": "pnpm --filter @hacker.news.companion/landing build",
+    "landing:dev": "pnpm --filter @hacker.news.companion/landing dev",
     "prepare": "husky || true"
   },
   "devDependencies": {

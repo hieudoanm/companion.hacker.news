@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.build/
+download/
+coverage/
+safari/build/
+safari/Resources/

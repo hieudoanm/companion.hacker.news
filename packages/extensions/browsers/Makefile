@@ -37,7 +37,7 @@ package: build
 # regenerate safari/*.xcodeproj). Set SAFARI_IDENTITY to a signing identity
 # for a signed build; default is ad-hoc.
 SAFARI_DIR = safari
-SAFARI_APP = Hacker News Sign-in Beautifier
+SAFARI_APP = Hacker News Companion
 SAFARI_IDENTITY ?= -
 
 safari:

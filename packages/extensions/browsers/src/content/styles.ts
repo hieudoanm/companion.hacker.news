@@ -195,25 +195,4 @@ export const HN_CSS = `
   background: #14161a;
   color: var(--hn-ink);
 }
-.hn-beautify .hn-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin-left: 8px;
-  padding: 0;
-  border: 1px solid var(--hn-line);
-  border-radius: 8px;
-  background: var(--hn-card);
-  color: var(--hn-muted);
-  cursor: pointer;
-  font-size: 16px;
-  line-height: 1;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.hn-beautify .hn-theme-toggle:hover {
-  color: var(--hn-ink);
-  border-color: var(--hn-orange);
-}
 `;

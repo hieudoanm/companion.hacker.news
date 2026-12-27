@@ -1,6 +1,7 @@
 # Hacker News tools
 
-Browser extension and landing site for [Hacker News](https://news.ycombinator.com).
+Browser extension, landing site, and mobile app for
+[Hacker News](https://news.ycombinator.com).
 
 ## Structure
 
@@ -10,7 +11,7 @@ companion.hacker.news/
 │   ├── extensions/
 │   │   └── browsers/        # Browser extension (MV2 + MV3) — prettifies HN sign-in pages
 │   ├── apps/
-│   │   └── mobile/tauri/    # Tauri 2 shell wrapping the landing export (Android/iOS)
+│   │   └── mobile/tauri/    # Self-contained HN reader + Tauri 2 shell (Android/iOS)
 │   └── landing/             # Next.js static site — home, /downloads, /docs, /swagger
 ```
 
@@ -18,10 +19,10 @@ companion.hacker.news/
 
 ```bash
 pnpm install
-pnpm --filter @hackernews/landing dev      # landing site on :3000
-pnpm --filter @hackernews/browser build    # extension → dist/v2 + dist/v3
-pnpm --filter @hackernews/browser package  # also produces download/*.zip + *.xpi + *.crx
-pnpm --filter @hackernews/mobile tauri:dev  # Tauri shell (needs landing dev server)
+pnpm --filter @hacker.news.companion/landing dev      # landing site on :3000
+pnpm --filter @hacker.news.companion/browser build    # extension → dist/v2 + dist/v3
+pnpm --filter @hacker.news.companion/browser package  # also produces download/*.zip + *.xpi + *.crx
+pnpm --filter @hacker.news.companion/mobile tauri:dev   # mobile shell (uses :3100)
 ```
 
 ## Validation

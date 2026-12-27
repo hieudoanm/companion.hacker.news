@@ -4,13 +4,12 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
 
 ## Structure
 
-- This is a Next.js 16 App Router site exported as static files (`output:
-'export'`). Keep every route compatible with static export: no API routes,
-  middleware, or request-dependent rendering.
-- The Tauri 2 shell for Android/iOS lives in `packages/apps/mobile/tauri`
-  (`@hackernews/mobile`); it builds this package's `out/` via
-  `TAURI_BUILD=1 pnpm --filter @hackernews/landing build`, which disables the
-  GitHub Pages `basePath` for native builds.
+- This is a Next.js 16 App Router site exported as static files. Keep every
+  route compatible with static export: no middleware or request-dependent
+  rendering; route handlers must be statically exportable.
+- The mobile app for Android/iOS lives in `packages/apps/mobile/tauri`
+  (`@hacker.news.companion/mobile`). It is a self-contained HN story reader
+  and does not consume this package's `out/`.
 - Route modules belong in `src/app/`; reusable sections in `src/components/`;
   data transforms and site constants in `src/lib/`. Keep fetching and parsing
   out of React components where practical.
@@ -47,10 +46,10 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
 Run scoped checks from the repository root:
 
 ```bash
-pnpm --filter @hackernews/landing typecheck
-pnpm --filter @hackernews/landing lint
-pnpm --filter @hackernews/landing test
-pnpm --filter @hackernews/landing build
+pnpm --filter @hacker.news.companion/landing typecheck
+pnpm --filter @hacker.news.companion/landing lint
+pnpm --filter @hacker.news.companion/landing test
+pnpm --filter @hacker.news.companion/landing build
 ```
 
 Keep test coverage at or above 80% for new and changed code. Set

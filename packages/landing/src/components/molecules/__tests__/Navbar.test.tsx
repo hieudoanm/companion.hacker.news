@@ -6,7 +6,7 @@ const props = {
   name: 'Hacker News Companion',
   logoSrc: '/logo.svg',
   links: [
-    { label: 'Posts', href: '/posts/' },
+    { label: 'Docs', href: '/docs/' },
     { label: 'Downloads', href: '/downloads/' },
   ],
   githubUrl: 'https://github.com/hieudoanm/companion.hacker.news',
@@ -19,7 +19,7 @@ describe('Navbar', () => {
       'href',
       '/',
     );
-    expect(screen.getByRole('link', { name: /posts/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /docs/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /downloads/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', props.githubUrl);
   });

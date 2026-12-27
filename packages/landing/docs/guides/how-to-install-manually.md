@@ -50,9 +50,9 @@ Extension artifacts are named
 ## From a local build
 
 ```sh
-pnpm --filter @hackernews/browser build   # → dist/v2 + dist/v3
+pnpm --filter @hacker.news.companion/browser build   # → dist/v2 + dist/v3
 ```
 
 Then load `dist/v3` (MV3) or `dist/v2` (MV2) unpacked via the steps above.
-`pnpm --filter @hackernews/browser package` produces the release artifacts;
+`pnpm --filter @hacker.news.companion/browser package` produces the release artifacts;
 `make lint` (web-ext) checks both builds.

@@ -1,51 +1,19 @@
 import { isTargetUrl } from './pages';
 import { HN_CSS } from './styles';
+import { mountFloatingWidget } from '@/features/floating-widget/widget';
+import type { FloatingWidgetController } from '@/features/floating-widget/widget';
+import {
+  applyTheme,
+  cycleTheme,
+  readTheme,
+  THEME_ICONS,
+  themeName,
+} from '@/features/theme/theme';
 
 const STYLE_ID = 'hn-beautify-styles';
 const ROOT_CLASS = 'hn-beautify';
 const DONE_ATTR = 'data-hn-beautified';
-const THEME_KEY = 'hn-beautify-theme';
-
-type Theme = 'auto' | 'light' | 'dark';
-
-const THEMES: Theme[] = ['auto', 'light', 'dark'];
-
-const THEME_ICONS: Record<Theme, string> = {
-  auto: '◐',
-  light: '☀',
-  dark: '☾',
-};
-
-const readTheme = (): Theme => {
-  try {
-    const stored = localStorage.getItem(THEME_KEY);
-    if (stored === 'light' || stored === 'dark' || stored === 'auto')
-      return stored;
-  } catch {
-    // localStorage unavailable
-  }
-  return 'auto';
-};
-
-const applyTheme = (theme: Theme): void => {
-  if (theme === 'auto') {
-    document.body.removeAttribute('data-theme');
-  } else {
-    document.body.setAttribute('data-theme', theme);
-  }
-};
-
-const cycleTheme = (): Theme => {
-  const current = readTheme();
-  const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]!;
-  try {
-    localStorage.setItem(THEME_KEY, next);
-  } catch {
-    // localStorage unavailable
-  }
-  applyTheme(next);
-  return next;
-};
+const WIDGET_HOST_ID = 'hn-companion-floating-widget';
 
 export const injectStyles = (): void => {
   if (document.getElementById(STYLE_ID)) return;
@@ -102,29 +70,46 @@ const buildTopbar = (): HTMLElement => {
   const sub = document.createElement('span');
   sub.className = 'hn-topbar-sub';
   sub.textContent = 'sign in';
-  const toggle = document.createElement('button');
-  toggle.className = 'hn-theme-toggle';
-  toggle.type = 'button';
-  toggle.setAttribute('aria-label', 'Toggle color theme');
-  toggle.textContent = THEME_ICONS[readTheme()];
-  toggle.addEventListener('click', () => {
-    const next = cycleTheme();
-    toggle.textContent = THEME_ICONS[next];
-  });
-  bar.append(logo, title, sub, toggle);
+  bar.append(logo, title, sub);
   return bar;
 };
 
 const buildFootnote = (): HTMLElement => {
   const foot = document.createElement('p');
   foot.className = 'hn-footnote';
-  foot.textContent =
-    'Prettified by the Hacker News Sign-in Beautifier extension · ';
+  foot.textContent = 'Prettified by the Hacker News Companion extension · ';
   const link = document.createElement('a');
   link.href = 'https://news.ycombinator.com';
   link.textContent = 'news.ycombinator.com';
   foot.appendChild(link);
   return foot;
+};
+
+export const mountCompanionWidget = (): FloatingWidgetController => {
+  let controller: FloatingWidgetController | null = null;
+  controller = mountFloatingWidget(
+    {
+      hostId: WIDGET_HOST_ID,
+      ariaPrefix: 'Hacker News Companion',
+      toggles: [],
+      primaryAction: {
+        label: 'Cycle Theme',
+        icon: THEME_ICONS[readTheme()],
+      },
+    },
+    {
+      primary: () => {
+        const next = cycleTheme();
+        controller?.updatePrimaryAction({
+          label: 'Cycle Theme',
+          icon: THEME_ICONS[next],
+        });
+        controller?.setStatus(`Theme: ${themeName(next)}.`);
+      },
+    }
+  );
+  controller.setStatus(`Theme: ${themeName(readTheme())}.`);
+  return controller;
 };
 
 /** Rebuild the page body into a centered, card-based layout. */
@@ -146,10 +131,13 @@ export const beautify = (): boolean => {
   return true;
 };
 
-export const boot = (): void => {
-  if (!isTargetUrl(location.href)) return;
+export const boot = (
+  url: string = location.href
+): FloatingWidgetController | null => {
+  if (!isTargetUrl(url)) return null;
   applyTheme(readTheme());
   beautify();
+  return mountCompanionWidget();
 };
 
-boot();
+void boot();

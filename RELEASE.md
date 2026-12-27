@@ -1,17 +1,18 @@
 ## Hacker News Companion — latest build
 
-Hacker News tools built from `master`: a browser extension that prettifies
-the sign-in pages, a static landing site, and Tauri mobile apps.
+Hacker News tools built from `master`: a browser extension that prettifies the
+sign-in pages, a static landing site, and Tauri mobile apps.
 
 ### Downloads
 
 All files are attached to this release. Grab the ones you need:
 
-#### Browser extension — Sign-in Beautifier
+#### Browser extension — Hacker News Companion
 
 Rebuilds `news.ycombinator.com/login`, `/forgot`, and `/forget` into the
-official orange-on-paper theme with a light/dark/auto toggle. Pure
-presentational content script — no network requests, no remote code.
+official orange-on-paper theme, with quick actions and a light/dark/auto theme
+control in the floating in-page widget. Pure presentational content script — no
+network requests, no remote code.
 
 | Browser                       | Manifest | Asset                                       | Notes                                                   |
 | ----------------------------- | -------- | ------------------------------------------- | ------------------------------------------------------- |
@@ -21,7 +22,7 @@ presentational content script — no network requests, no remote code.
 
 #### Mobile — Tauri web apps
 
-The landing site wrapped as installable iOS/Android apps.
+Self-contained HN story readers packaged as installable iOS/Android apps.
 
 | Platform | Asset                    | Notes                                        |
 | -------- | ------------------------ | -------------------------------------------- |
@@ -49,15 +50,21 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.hacker.news/mas
 pnpm install
 pnpm extension:package        # → packages/extensions/browsers/download/
 pnpm landing:build            # → packages/landing/out/
-pnpm --filter @hackernews/mobile tauri:android:build
-pnpm --filter @hackernews/mobile tauri:ios:build
+pnpm --filter @hacker.news.companion/mobile tauri:android:build
+pnpm --filter @hacker.news.companion/mobile tauri:ios:build
 ```
 
 ### What's inside
 
-- **Extension** ([`packages/extensions/browsers`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/extensions/browsers)) — content script + MV2/MV3 manifests.
-- **Landing site** ([`packages/landing`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/landing)) — `/`, `/downloads`, `/swagger`.
-- **Tauri shell** — [`packages/apps/mobile/tauri`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/apps/mobile/tauri) produces the mobile artifacts above.
+- **Extension**
+  ([`packages/extensions/browsers`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/extensions/browsers))
+  — content script + MV2/MV3 manifests.
+- **Landing site**
+  ([`packages/landing`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/landing))
+  — `/`, `/downloads`, `/swagger`.
+- **Tauri shell** —
+  [`packages/apps/mobile/tauri`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/apps/mobile/tauri)
+  produces the mobile artifacts above.
 
 ### Documentation
 
@@ -68,10 +75,17 @@ pnpm --filter @hackernews/mobile tauri:ios:build
 
 ### Download links
 
-[dl-ext-v3-zip]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.zip
-[dl-ext-v3-crx]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.crx
-[dl-ext-v3-xpi]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.xpi
-[dl-ext-v2-zip]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v2.zip
-[dl-ext-v2-xpi]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v2.xpi
-[dl-mobile-android]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/hacker-news-android.apk
-[dl-mobile-ios]: https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/hacker-news-ios.zip
+[dl-ext-v3-zip]:
+  https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.zip
+[dl-ext-v3-crx]:
+  https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.crx
+[dl-ext-v3-xpi]:
+  https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v3.xpi
+[dl-ext-v2-zip]:
+  https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v2.zip
+[dl-ext-v2-xpi]:
+  https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/extension-browser-hacker-news-v2.xpi
+[dl-mobile-android]:
+  https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/hacker-news-android.apk
+[dl-mobile-ios]:
+  https://github.com/hieudoanm/companion.hacker.news/releases/latest/download/hacker-news-ios.zip

@@ -28,7 +28,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-landing-${{ github.workflow }}-${{ github.event.pull_request.number ||
+    github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -51,15 +53,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Typecheck landing
-        run: pnpm --filter @hackernews/landing typecheck
+        run: pnpm --filter @hacker.news.companion/landing typecheck
       - name: Lint landing
-        run: pnpm --filter @hackernews/landing lint
+        run: pnpm --filter @hacker.news.companion/landing lint
       - name: Format check landing
-        run: pnpm --filter @hackernews/landing format:check
+        run: pnpm --filter @hacker.news.companion/landing format:check
       - name: Test landing (coverage)
-        run: pnpm --filter @hackernews/landing test:coverage
+        run: pnpm --filter @hacker.news.companion/landing test:coverage
       - name: Build landing
-        run: pnpm --filter @hackernews/landing build
+        run: pnpm --filter @hacker.news.companion/landing build
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v5.0.1

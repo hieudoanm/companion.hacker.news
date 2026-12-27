@@ -25,7 +25,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.hacker-news
-        PRODUCT_NAME: Hacker News Sign-in Beautifier
+        PRODUCT_NAME: Hacker News Companion
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
   HackerNewsExtension:
@@ -43,7 +43,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hieudoan.hacker-news.extension
-        PRODUCT_NAME: Hacker News Sign-in Beautifier Extension
+        PRODUCT_NAME: Hacker News Companion Extension
         INFOPLIST_FILE: Extension/Info.plist
 schemes:
   HackerNews:

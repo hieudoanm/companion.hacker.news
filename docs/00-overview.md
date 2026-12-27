@@ -2,14 +2,17 @@
 
 Product vision and scope for Hacker News Companion.
 
-- **What it is:** a toolbox for news.ycombinator.com — (1) **Sign-in
-  Beautifier**, a browser extension restyling the login/forgot pages;
-  (2) a static Next.js site with downloads, a live `/posts` mirror and
-  `/swagger` API docs; (3) Tauri mobile apps wrapping the site.
-- **Why it exists:** the HN auth pages are barebones; the extension gives
-  them the official orange-on-paper identity; the site aggregates tools.
-- **Surfaces:** `packages/extensions/browsers` (webpack dual build →
-  `dist/v2` MV2 + `dist/v3` MV3), `packages/landing` (Next.js static
-  export + Tauri shell), `scripts/install*.sh`, `assets/`.
-- **Scope boundary:** presentational only — the extension makes no network
-  requests and loads no remote code; mobile apps are debug/unsigned builds.
+- **What it is:** a toolbox for news.ycombinator.com — (1) a browser extension
+  restyling the login/forgot/forget pages; (2) a static Next.js landing site
+  with product information, documentation, downloads, and `/swagger` API docs;
+  (3) self-contained Tauri mobile apps with a live HN story reader.
+- **Why it exists:** the HN auth pages are barebones; the extension gives them
+  the official orange-on-paper identity; the site aggregates tools, and the
+  mobile apps make public HN feeds easy to browse.
+- **Surfaces:** `packages/extensions/browsers` (esbuild dual build → `dist/v2`
+  MV2 + `dist/v3` MV3), `packages/landing` (Next.js static export),
+  `packages/apps/mobile/tauri` (Next.js reader + Tauri 2 shell),
+  `scripts/install*.sh`, `assets/`.
+- **Scope boundary:** the extension makes no network requests and loads no
+  remote code; mobile apps read only public HN API data and ship as
+  debug/unsigned builds.

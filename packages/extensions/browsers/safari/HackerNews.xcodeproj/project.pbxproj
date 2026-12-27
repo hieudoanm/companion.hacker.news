@@ -237,7 +237,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news";
-				PRODUCT_NAME = "Hacker News Sign-in Beautifier";
+				PRODUCT_NAME = "Hacker News Companion";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -316,7 +316,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news.extension";
-				PRODUCT_NAME = "Hacker News Sign-in Beautifier Extension";
+				PRODUCT_NAME = "Hacker News Companion Extension";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -388,7 +388,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news.extension";
-				PRODUCT_NAME = "Hacker News Sign-in Beautifier Extension";
+				PRODUCT_NAME = "Hacker News Companion Extension";
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -405,7 +405,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.hieudoan.hacker-news";
-				PRODUCT_NAME = "Hacker News Sign-in Beautifier";
+				PRODUCT_NAME = "Hacker News Companion";
 				SDKROOT = macosx;
 			};
 			name = Debug;

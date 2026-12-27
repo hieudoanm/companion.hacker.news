@@ -1,50 +1,47 @@
-import { describe, expect, it, beforeEach } from 'vitest';
-import { isTargetUrl, TARGET_PATHS, HN_HOST } from '../pages';
-import { beautify, groupIntoCards, injectStyles } from '../index';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import {
+  beautify,
+  boot,
+  groupIntoCards,
+  injectStyles,
+  mountCompanionWidget,
+} from '@/content/index';
+import type { FloatingWidgetController } from '@/features/floating-widget/widget';
+import { THEME_KEY } from '@/features/theme/theme';
 
-describe('isTargetUrl', () => {
-  it('matches the login page', () => {
-    expect(isTargetUrl('https://news.ycombinator.com/login')).toBe(true);
+const WIDGET_HOST_ID = 'hn-companion-floating-widget';
+const controllers: FloatingWidgetController[] = [];
+
+const track = (
+  controller: FloatingWidgetController
+): FloatingWidgetController => {
+  controllers.push(controller);
+  return controller;
+};
+
+const shadow = (): ShadowRoot =>
+  document.getElementById(WIDGET_HOST_ID)?.shadowRoot as ShadowRoot;
+
+const nextTick = (): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 0);
   });
 
-  it('matches the forgot password page', () => {
-    expect(isTargetUrl('https://news.ycombinator.com/forgot')).toBe(true);
-    expect(isTargetUrl('https://news.ycombinator.com/forget')).toBe(true);
-  });
+beforeEach(() => {
+  document.head.innerHTML = '';
+  document.body.innerHTML = '';
+  document.body.className = '';
+  document.body.removeAttribute('data-hn-beautified');
+  document.body.removeAttribute('data-theme');
+  localStorage.clear();
+});
 
-  it('matches with trailing slash and query string', () => {
-    expect(isTargetUrl('https://news.ycombinator.com/login/?go=submit')).toBe(
-      true
-    );
-    expect(isTargetUrl('https://news.ycombinator.com/login?goto=jobs')).toBe(
-      true
-    );
-  });
-
-  it('rejects other HN pages', () => {
-    expect(isTargetUrl('https://news.ycombinator.com/')).toBe(false);
-    expect(isTargetUrl('https://news.ycombinator.com/item?id=1')).toBe(false);
-    expect(isTargetUrl('https://news.ycombinator.com/loginx')).toBe(false);
-  });
-
-  it('rejects other hosts', () => {
-    expect(isTargetUrl('https://example.com/login')).toBe(false);
-    expect(isTargetUrl('http://news.ycombinator.com/login')).toBe(false);
-    expect(isTargetUrl('not a url')).toBe(false);
-  });
-
-  it('exposes the expected host and paths', () => {
-    expect(HN_HOST).toBe('news.ycombinator.com');
-    expect(TARGET_PATHS).toContain('/login');
-    expect(TARGET_PATHS).toContain('/forgot');
-  });
+afterEach(() => {
+  while (controllers.length > 0) controllers.pop()?.unmount();
+  document.getElementById(WIDGET_HOST_ID)?.remove();
 });
 
 describe('injectStyles', () => {
-  beforeEach(() => {
-    document.head.innerHTML = '';
-  });
-
   it('injects the stylesheet once', () => {
     injectStyles();
     injectStyles();
@@ -81,6 +78,13 @@ describe('groupIntoCards', () => {
     expect(cards[0]!.textContent).toContain('hello');
   });
 
+  it('moves bare text nodes into the current card', () => {
+    document.body.innerHTML = '<b>Login</b>bare text<form></form>';
+    const cards = groupIntoCards(document.body);
+    expect(cards).toHaveLength(1);
+    expect(cards[0]!.textContent).toContain('bare text');
+  });
+
   it('returns no cards for an empty body', () => {
     document.body.innerHTML = '';
     expect(groupIntoCards(document.body)).toHaveLength(0);
@@ -88,13 +92,6 @@ describe('groupIntoCards', () => {
 });
 
 describe('beautify', () => {
-  beforeEach(() => {
-    document.head.innerHTML = '';
-    document.body.innerHTML = '';
-    document.body.className = '';
-    document.body.removeAttribute('data-hn-beautified');
-  });
-
   it('rebuilds the body with topbar, cards and footnote', () => {
     document.body.innerHTML =
       '<b>Login</b><br><form method="post"><input type="submit" value="login"></form>' +
@@ -105,8 +102,12 @@ describe('beautify', () => {
     expect(document.querySelector('.hn-topbar .hn-logo')?.textContent).toBe(
       'Y'
     );
+    expect(document.querySelector('.hn-theme-toggle')).toBeNull();
     expect(document.querySelectorAll('.hn-card')).toHaveLength(1);
     expect(document.querySelector('.hn-card-title')?.textContent).toBe('Login');
+    expect(document.querySelector('.hn-footnote')?.textContent).toContain(
+      'Hacker News Companion'
+    );
     expect(document.querySelector('.hn-footnote a')?.getAttribute('href')).toBe(
       'https://news.ycombinator.com'
     );
@@ -120,42 +121,79 @@ describe('beautify', () => {
     expect(document.querySelectorAll('.hn-card')).toHaveLength(1);
   });
 
-  it('returns false without a body', () => {
-    // jsdom always has a body; simulate the guard via the attribute instead.
+  it('returns false when the page was already beautified', () => {
     document.body.setAttribute('data-hn-beautified', '');
     expect(beautify()).toBe(false);
   });
+});
 
-  it('includes a theme toggle button in the topbar', () => {
-    localStorage.clear();
-    document.body.innerHTML = '<b>Login</b><form></form>';
-    expect(beautify()).toBe(true);
-    const toggle = document.querySelector('.hn-theme-toggle');
-    expect(toggle).not.toBeNull();
-    expect(toggle?.getAttribute('aria-label')).toBe('Toggle color theme');
+describe('mountCompanionWidget', () => {
+  it('mounts the floating widget with companion actions and theme status', () => {
+    track(mountCompanionWidget());
+
+    const host = document.getElementById(WIDGET_HOST_ID);
+    expect(host).not.toBeNull();
+    expect(host?.parentElement).toBe(document.body);
+    expect(host?.style.position).toBe('fixed');
+
+    const launcher = shadow().querySelector<HTMLButtonElement>('.launcher');
+    const primary = shadow().querySelector<HTMLButtonElement>('.primary');
+    const status = shadow().querySelector<HTMLElement>('.status');
+    expect(launcher?.getAttribute('aria-label')).toBe(
+      'Hacker News Companion actions'
+    );
+    expect(primary?.textContent).toContain('Cycle Theme');
+    expect(primary?.querySelector('.icon')?.textContent).toBe('◐');
+    expect(status?.textContent).toBe('Theme: Auto.');
   });
 
-  it('cycles theme on toggle click and persists to localStorage', () => {
-    localStorage.clear();
-    document.body.innerHTML = '<b>Login</b><form></form>';
-    expect(beautify()).toBe(true);
-    const toggle = document.querySelector(
-      '.hn-theme-toggle'
-    ) as HTMLButtonElement;
-    // auto → light
-    toggle.click();
-    expect(localStorage.getItem('hn-beautify-theme')).toBe('light');
+  it('cycles and persists the theme from the floating widget', async () => {
+    track(mountCompanionWidget());
+    const primary = shadow().querySelector<HTMLButtonElement>(
+      'button[data-action="primary"]'
+    )!;
+    const status = shadow().querySelector<HTMLElement>('.status')!;
+
+    primary.click();
+    expect(localStorage.getItem(THEME_KEY)).toBe('light');
     expect(document.body.getAttribute('data-theme')).toBe('light');
-    expect(toggle.textContent).toBe('☀');
-    // light → dark
-    toggle.click();
-    expect(localStorage.getItem('hn-beautify-theme')).toBe('dark');
+    expect(status.textContent).toBe('Theme: Light.');
+    expect(primary.querySelector('.icon')?.textContent).toBe('☀');
+
+    await nextTick();
+    primary.click();
+    expect(localStorage.getItem(THEME_KEY)).toBe('dark');
     expect(document.body.getAttribute('data-theme')).toBe('dark');
-    expect(toggle.textContent).toBe('☾');
-    // dark → auto
-    toggle.click();
-    expect(localStorage.getItem('hn-beautify-theme')).toBe('auto');
+    expect(status.textContent).toBe('Theme: Dark.');
+    expect(primary.querySelector('.icon')?.textContent).toBe('☾');
+
+    await nextTick();
+    primary.click();
+    expect(localStorage.getItem(THEME_KEY)).toBe('auto');
+    expect(document.body.hasAttribute('data-theme')).toBe(false);
+    expect(status.textContent).toBe('Theme: Auto.');
+    expect(primary.querySelector('.icon')?.textContent).toBe('◐');
+  });
+});
+
+describe('boot', () => {
+  it('beautifies the page and mounts the widget on a target URL', () => {
+    document.body.innerHTML = '<b>Login</b><form></form>';
+
+    const controller = boot('https://news.ycombinator.com/login');
+    expect(controller).not.toBeNull();
+    track(controller!);
+
+    expect(document.body.classList.contains('hn-beautify')).toBe(true);
+    expect(document.getElementById(WIDGET_HOST_ID)).not.toBeNull();
     expect(document.body.getAttribute('data-theme')).toBeNull();
-    expect(toggle.textContent).toBe('◐');
+  });
+
+  it('does nothing outside the target pages', () => {
+    document.body.innerHTML = '<b>Login</b><form></form>';
+
+    expect(boot('https://news.ycombinator.com/item?id=1')).toBeNull();
+    expect(document.body.classList.contains('hn-beautify')).toBe(false);
+    expect(document.getElementById(WIDGET_HOST_ID)).toBeNull();
   });
 });

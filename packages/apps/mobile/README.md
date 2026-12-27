@@ -6,19 +6,20 @@ Android/iOS/desktop. See `tauri/AGENTS.md` for package conventions.
 
 ## Layout
 
-- `tauri/` (`@hackernews/mobile`) — the app itself:
+- `tauri/` (`@hacker.news.companion/mobile`) — the app itself:
   - `src/app/` — routes: `/` feed picker; `/[type]/` live lists
     (top/new/best/ask/show/job)
   - `src/lib/posts.ts` — Hacker News Firebase API client
     (`hacker-news.firebaseio.com/v0`), fetched client-side
   - `src-tauri/` — Tauri v2 host (`gen/` committed, `target/` gitignored);
-    product name "Hacker News Companion",
-    identifier `io.github.hieudoanm.companion.hacker.news`
+    product name "Hacker News Companion", identifier
+    `io.github.hieudoanm.companion.hacker.news`
   - `public/` — PWA assets (manifest, icons)
 
 ## Commands
 
-Run from `packages/apps/mobile/tauri` (or via `pnpm --filter @hackernews/mobile`):
+Run from `packages/apps/mobile/tauri` (or via
+`pnpm --filter @hacker.news.companion/mobile`):
 
 ```bash
 pnpm dev                        # Next.js dev server on :3100 (matches tauri devUrl)

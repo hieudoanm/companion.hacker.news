@@ -13,7 +13,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-browsers-extensions-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group:
+    ci-browsers-extensions-${{ github.workflow }}-${{
+    github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -37,21 +39,21 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Typecheck extension
-        run: pnpm --filter @hackernews/browser typecheck
+        run: pnpm --filter @hacker.news.companion/browser typecheck
       - name: Lint extension
-        run: pnpm --filter @hackernews/browser lint
+        run: pnpm --filter @hacker.news.companion/browser lint
       - name: Format check extension
-        run: pnpm --filter @hackernews/browser format:check
+        run: pnpm --filter @hacker.news.companion/browser format:check
       - name: Test extension (coverage)
-        run: pnpm --filter @hackernews/browser test:coverage
+        run: pnpm --filter @hacker.news.companion/browser test:coverage
       - name: Build extension
-        run: pnpm --filter @hackernews/browser build
+        run: pnpm --filter @hacker.news.companion/browser build
       - name: Package extension
-        run: pnpm --filter @hackernews/browser package
+        run: pnpm --filter @hacker.news.companion/browser package
       # Requires macOS + Xcode — produces
       # download/extension-browser-hacker-news-safari.zip (ad-hoc signed).
       - name: Package Safari extension
-        run: pnpm --filter @hackernews/browser safari
+        run: pnpm --filter @hacker.news.companion/browser safari
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
         with:

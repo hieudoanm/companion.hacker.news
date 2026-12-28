@@ -46,8 +46,8 @@ The same product ships as Android (`hacker-news-android.apk`) and iOS
 git clone https://github.com/hieudoanm/companion.hacker.news
 cd companion.hacker.news
 pnpm install
-pnpm --filter @hacker.news.companion/browser build   # esbuild → dist/v2 + dist/v3
+pnpm --filter @hacker.news.companion/browser build   # esbuild → typescript/dist/v2 + dist/v3
 ```
 
-Load `dist/v3` (MV3) or `dist/v2` (MV2) unpacked as above.
+Load `typescript/dist/v3` (MV3) or `typescript/dist/v2` (MV2) unpacked as above.
 `pnpm --filter @hacker.news.companion/browser package` produces the release artifacts.

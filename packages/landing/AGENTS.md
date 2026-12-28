@@ -18,7 +18,7 @@ Scope: `packages/landing/**`. Follow the repository-level `AGENTS.md` first.
   origins in components or metadata.
 - `src/lib/downloads.ts` maps release artifact names to GitHub Releases URLs.
   Extension artifact names must stay in sync with the Makefile in
-  `packages/extensions/browsers` (`extension-browser-hacker-news-v2|v3.*`);
+  `packages/extensions/browsers/typescript` (`extension-browser-hacker-news-v2|v3.*`);
   mobile artifacts (`hacker-news-android.apk`, `hacker-news-ios.zip`) are produced
   by the `mobile-tauri` CI job from `packages/apps/mobile/tauri`.
 - Prefer Server Components. Add `'use client'` only where needed (Navbar,

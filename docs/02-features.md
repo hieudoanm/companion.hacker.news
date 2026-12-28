@@ -7,7 +7,7 @@
 | Page restyle    | login/forgot/forget → card layout, HN theme   |
 | Floating widget | quick actions + light/dark/auto theme control |
 | Zero network    | Presentational content script only            |
-| MV2 + MV3       | One codebase → dist/v2 + dist/v3              |
+| MV2 + MV3       | One codebase → typescript/dist/v2 + dist/v3   |
 
 ## Landing site
 

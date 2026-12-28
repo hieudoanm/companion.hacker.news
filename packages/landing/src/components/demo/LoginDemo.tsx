@@ -43,7 +43,7 @@ const SubmitButton: FC<{ label: string }> = ({ label }) => (
 
 /**
  * Static preview of news.ycombinator.com/login after the browser extension
- * runs — mirrors the markup produced by packages/extensions/browsers.
+ * runs — mirrors the markup produced by packages/extensions/browsers/typescript/src/content.
  */
 const LoginDemo: FC = () => {
   return (

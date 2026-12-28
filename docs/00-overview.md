@@ -9,8 +9,9 @@ Product vision and scope for Hacker News Companion.
 - **Why it exists:** the HN auth pages are barebones; the extension gives them
   the official orange-on-paper identity; the site aggregates tools, and the
   mobile apps make public HN feeds easy to browse.
-- **Surfaces:** `packages/extensions/browsers` (esbuild dual build → `dist/v2`
-  MV2 + `dist/v3` MV3), `packages/landing` (Next.js static export),
+- **Surfaces:** `packages/extensions/browsers` (`typescript/` esbuild dual build
+  → `typescript/dist/v2` MV2 + `typescript/dist/v3` MV3, `swift/` Safari
+  wrapper), `packages/landing` (Next.js static export),
   `packages/apps/mobile/tauri` (Next.js reader + Tauri 2 shell),
   `scripts/install*.sh`, `assets/`.
 - **Scope boundary:** the extension makes no network requests and loads no

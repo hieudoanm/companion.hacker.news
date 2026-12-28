@@ -16,7 +16,7 @@ Download the artifact for your browser from the
 page or the
 [latest release](https://github.com/hieudoanm/companion.hacker.news/releases/latest).
 Extension artifacts are named
-`extension-browser-hacker-news-v{2,3}.{zip,xpi,crx}`.
+`extension-browser-hacker-news-v{2,3}.{zip,xpi}` and `extension-browser-hacker-news-v3.crx`.
 
 ### Chromium — `.crx`
 
@@ -50,9 +50,8 @@ Extension artifacts are named
 ## From a local build
 
 ```sh
-pnpm --filter @hacker.news.companion/browser build   # → dist/v2 + dist/v3
+pnpm --filter @hacker.news.companion/browser build   # → typescript/dist/v2 + dist/v3
 ```
 
-Then load `dist/v3` (MV3) or `dist/v2` (MV2) unpacked via the steps above.
-`pnpm --filter @hacker.news.companion/browser package` produces the release artifacts;
-`make lint` (web-ext) checks both builds.
+Then load `typescript/dist/v3` (MV3) or `typescript/dist/v2` (MV2) unpacked via the steps above.
+`pnpm --filter @hacker.news.companion/browser package` produces the release artifacts.

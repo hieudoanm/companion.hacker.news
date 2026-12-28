@@ -38,17 +38,25 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Typecheck extension
-        run: pnpm --filter @hacker.news.companion/browser typecheck
+        working-directory: packages/extensions/browsers/typescript
+        run: pnpm run typecheck
       - name: Lint extension
-        run: pnpm --filter @hacker.news.companion/browser lint
+        working-directory: packages/extensions/browsers/typescript
+        run: pnpm run lint:check
       - name: Format check extension
-        run: pnpm --filter @hacker.news.companion/browser format:check
+        working-directory: packages/extensions/browsers/typescript
+        run: pnpm run format:check
       - name: Test extension (coverage)
-        run: pnpm --filter @hacker.news.companion/browser test:coverage
-      - name: Build extension
-        run: pnpm --filter @hacker.news.companion/browser build
-      - name: Package extension
-        run: pnpm --filter @hacker.news.companion/browser package
+        working-directory: packages/extensions/browsers/typescript
+        run: pnpm run test:coverage
+      - name: Build extension (MV2 + MV3)
+        working-directory: packages/extensions/browsers/typescript
+        run: make build
+      # dist/v2 + dist/v3 are already built — package them as
+      # download/extension-browser-hacker-news-v{2,3}.{zip,xpi} plus the v3 crx.
+      - name: Package extension artifacts
+        working-directory: packages/extensions/browsers/typescript
+        run: make zip xpi crx
       - name: Upload extension artifacts
         uses: actions/upload-artifact@v7.0.2
         with:
@@ -77,10 +85,12 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Package extension
-        run: pnpm --filter @hacker.news.companion/browser package
+      - name: Package extension artifacts
+        working-directory: packages/extensions/browsers/typescript
+        run: make package
       - name: Package Safari extension
-        run: pnpm --filter @hacker.news.companion/browser safari
+        working-directory: packages/extensions/browsers
+        run: make safari
 
       - name: Upload Safari artifact
         uses: actions/upload-artifact@v7.0.2

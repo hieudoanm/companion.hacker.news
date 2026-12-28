@@ -7,7 +7,7 @@
   API; handle item shape changes defensively and keep API responses narrowed as
   untrusted input.
 - **Artifact naming:** `download/` filenames are the install-script contract —
-  keep Makefile, `lib/downloads.ts`, and `install.sh` in sync.
+  keep the TypeScript Makefile, `lib/downloads.ts`, and `install.sh` in sync.
 - **Mobile builds:** APK is debug-signed; iOS archive is unsigned — sideloading
   only, not store-ready.
 - **Rollback:** Pages redeploys from `master`; extension users pin releases.
@@ -20,7 +20,7 @@
 pnpm install
 pnpm --filter @hacker.news.companion/landing dev       # :3000
 pnpm --filter @hacker.news.companion/mobile dev        # mobile reader on :3100
-pnpm --filter @hacker.news.companion/browser build     # dist/v2 + dist/v3
+pnpm --filter @hacker.news.companion/browser build     # typescript/dist/v2 + dist/v3
 pnpm --filter @hacker.news.companion/browser package   # + download artifacts
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
@@ -40,8 +40,9 @@ pnpm typecheck && pnpm lint && pnpm test && pnpm build
 
 ## Debugging
 
-- Extension: load `dist/v3` unpacked; check `chrome://extensions` errors and the
-  content-script console on the auth routes.
+- Extension: load `packages/extensions/browsers/typescript/dist/v3` unpacked;
+  check `chrome://extensions` errors and the content-script console on the auth
+  routes.
 - Mobile posts: verify the app WebView can reach `hacker-news.firebaseio.com`;
   inspect `PostsClient` errors for failed or empty feeds.
 - Mobile builds: inspect CI logs for the Tauri build; APK is debug-signed by

@@ -13,8 +13,8 @@ order: 12
   after installing or updating.
 - **Extension disabled** — check `chrome://extensions` /
   `about:addons` that it's enabled.
-- **Browser mismatch** — load the build for your browser (`dist/v3` for
-  MV3, `dist/v2` for legacy).
+- **Browser mismatch** — load the build for your browser
+  (`typescript/dist/v3` for MV3, `typescript/dist/v2` for legacy).
 
 ## Styles look broken or half-applied
 

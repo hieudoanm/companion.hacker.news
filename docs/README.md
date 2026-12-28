@@ -66,13 +66,13 @@ See [`01-requirements.md`](01-requirements.md).
 
 ## 6. Application surface
 
-| Surface                        | Purpose                                     |
-| ------------------------------ | ------------------------------------------- |
-| `packages/extensions/browsers` | Hacker News Companion extension (MV2 + MV3) |
-| `packages/landing`             | Next.js static marketing/docs site          |
-| `packages/apps/mobile/tauri`   | Self-contained HN reader + Tauri shell      |
-| `scripts/`                     | install.sh / install-local.sh               |
-| `assets/`                      | Branding (`svg-to-png.sh`)                  |
+| Surface                        | Purpose                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| `packages/extensions/browsers` | Extension workspace: `typescript/` WebExtension + `swift/` Safari wrapper |
+| `packages/landing`             | Next.js static marketing/docs site                                        |
+| `packages/apps/mobile/tauri`   | Self-contained HN reader + Tauri shell                                    |
+| `scripts/`                     | install.sh / install-local.sh                                             |
+| `assets/`                      | Branding (`svg-to-png.sh`)                                                |
 
 ## 7. Technical architecture
 

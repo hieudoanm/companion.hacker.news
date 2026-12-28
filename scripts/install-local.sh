@@ -64,9 +64,8 @@ build_extension() {
   command -v make >/dev/null 2>&1 || die "make not found"
   log "Installing workspace dependencies (if needed)"
   (cd "$REPO_ROOT" && pnpm install --frozen-lockfile)
-  log "Building extension package (esbuild + dist + artifacts)"
-  # Add the package's node_modules/.bin to PATH so make can find tsc, esbuild, etc.
-  (cd "$BROWSER_DIR" && PATH="$BROWSER_DIR/node_modules/.bin:$PATH" make package)
+  log "Building extension package (TypeScript esbuild + dist + artifacts)"
+  (cd "$BROWSER_DIR" && make package)
   local xpi_v3="$BROWSER_DIR/download/extension-browser-hacker-news-v3.xpi"
   local zip_v3="$BROWSER_DIR/download/extension-browser-hacker-news-v3.zip"
   local zip_v2="$BROWSER_DIR/download/extension-browser-hacker-news-v2.zip"

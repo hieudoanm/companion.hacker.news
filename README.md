@@ -40,8 +40,9 @@ mirror of the top posts, and a static site with downloads and API docs.
 
 ```text
 packages/
-  extensions/browsers/   # MV2/MV3 browser extension (@hacker.news.companion/browser)
-  landing/               # Next.js static site + Tauri shell (@hacker.news.companion/landing)
+  extensions/browsers/   # typescript/ WebExtension + swift/ Safari wrapper
+  apps/mobile/tauri/     # self-contained HN reader + Tauri shell
+  landing/               # Next.js static site
 scripts/                 # install.sh (prebuilt release) / install-local.sh
 assets/                  # branding (svg → png via svg-to-png.sh)
 ```
@@ -64,7 +65,7 @@ Both accept `--chrome` (default), `--firefox`, `--legacy`, and `--all`.
 ```bash
 pnpm install
 pnpm landing:dev        # landing site on :3000
-pnpm extension:build    # extension → dist/v2 + dist/v3
+pnpm extension:build    # extension → typescript/dist/v2 + dist/v3
 pnpm extension:package  # also produces download/*.zip + *.xpi + *.crx
 ```
 

@@ -15,5 +15,5 @@ download/
 *.tsbuildinfo
 .tracers/
 .build/
-packages/extensions/browsers/safari/build/
-packages/extensions/browsers/safari/Resources/
+packages/extensions/browsers/swift/build/
+packages/extensions/browsers/swift/Resources/

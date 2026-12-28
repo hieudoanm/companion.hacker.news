@@ -9,7 +9,7 @@ Browser extension, landing site, and mobile app for
 companion.hacker.news/
 ├── packages/
 │   ├── extensions/
-│   │   └── browsers/        # Browser extension (MV2 + MV3) — prettifies HN sign-in pages
+│   │   └── browsers/        # typescript/ WebExtension + swift/ Safari wrapper
 │   ├── apps/
 │   │   └── mobile/tauri/    # Self-contained HN reader + Tauri 2 shell (Android/iOS)
 │   └── landing/             # Next.js static site — home, /downloads, /docs, /swagger
@@ -20,7 +20,7 @@ companion.hacker.news/
 ```bash
 pnpm install
 pnpm --filter @hacker.news.companion/landing dev      # landing site on :3000
-pnpm --filter @hacker.news.companion/browser build    # extension → dist/v2 + dist/v3
+pnpm --filter @hacker.news.companion/browser build    # extension → typescript/dist/v2 + dist/v3
 pnpm --filter @hacker.news.companion/browser package  # also produces download/*.zip + *.xpi + *.crx
 pnpm --filter @hacker.news.companion/mobile tauri:dev   # mobile shell (uses :3100)
 ```

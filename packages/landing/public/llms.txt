@@ -12,6 +12,6 @@
 
 ## Extension
 
-- Source: `packages/extensions/browsers` — Manifest V2 + V3 content script.
+- Source: `packages/extensions/browsers/typescript` — Manifest V2 + V3 content script.
 - Runs only on `news.ycombinator.com/login`, `/forgot`, and `/forget`.
 - Pure CSS/DOM presentational changes plus a floating control widget; no network requests.

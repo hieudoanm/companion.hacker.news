@@ -4,18 +4,17 @@
   "private": true,
   "description": "Hacker News Companion browser extension — prettify Hacker News login and password-reset pages with a floating in-page control widget.",
   "scripts": {
-    "sync": "make sync",
+    "clean": "make clean",
     "build": "make build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
+    "lint:check": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --cache --write .",
     "format:check": "prettier --cache --check .",
-    "clean": "rimraf dist .build",
-    "package": "make package",
-    "safari": "make safari"
+    "package": "make package"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

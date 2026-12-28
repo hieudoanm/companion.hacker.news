@@ -1,9 +1,11 @@
 # 04 — Architecture
 
-- **`packages/extensions/browsers`** — esbuild dual build. The content script
-  injects themed CSS/DOM onto the three auth routes and mounts the floating
-  control widget; there is no background worker or toolbar popup. Manifests per
-  MV2/MV3 live under `public/manifest/`.
+- **`packages/extensions/browsers`** — artifact-oriented extension workspace.
+  `typescript/` owns the esbuild dual build, content script, tests and
+  manifests; `swift/` owns the Safari/Xcode wrapper. The content script injects
+  themed CSS/DOM onto the three auth routes and mounts the floating control
+  widget; there is no background worker or toolbar popup. Manifests per MV2/MV3
+  live under `typescript/public/manifest/`.
 - **`packages/landing`** — Next.js 16 static export for the marketing site,
   documentation, downloads, and `/swagger`; the OpenAPI YAML in
   `public/openapi/companion.hacker.news.yaml` documents the official HN Firebase
@@ -18,11 +20,11 @@
 
 ## Packages
 
-| Package                        | Role                                                       |
-| ------------------------------ | ---------------------------------------------------------- |
-| `packages/extensions/browsers` | Hacker News Companion (esbuild → dist/v2 MV2, dist/v3 MV3) |
-| `packages/landing`             | Next.js 16 static marketing/docs/downloads site            |
-| `packages/apps/mobile/tauri`   | Next.js 16 HN reader + Tauri 2 mobile shell                |
+| Package                        | Role                                                           |
+| ------------------------------ | -------------------------------------------------------------- |
+| `packages/extensions/browsers` | HN Companion (`typescript/` esbuild + `swift/` Safari wrapper) |
+| `packages/landing`             | Next.js 16 static marketing/docs/downloads site                |
+| `packages/apps/mobile/tauri`   | Next.js 16 HN reader + Tauri 2 mobile shell                    |
 
 ## Extension design
 
@@ -38,7 +40,7 @@ floating widget: quick actions + theme control (light/dark/auto) → localStorag
 
 - **Presentational only:** no `fetch`, no remote scripts — the content script
   ships all CSS/DOM changes inline.
-- **Dual manifests:** `public/manifest/v2` (Firefox/legacy) and `v3`
+- **Dual manifests:** `typescript/public/manifest/v2` (Firefox/legacy) and `v3`
   (Chromium/modern Firefox) share the same bundled JS.
 
 ## Landing architecture
@@ -58,7 +60,7 @@ floating widget: quick actions + theme control (light/dark/auto) → localStorag
 
 ## Shared contracts
 
-- Browser artifact names (`*.zip|*.xpi|*.crx`) shared by Makefile,
-  `scripts/install*.sh`, and `packages/landing/src/lib/downloads.ts`.
+- Browser artifact names (`*.zip|*.xpi|*.crx`) shared by the TypeScript
+  Makefile, `scripts/install*.sh`, and `packages/landing/src/lib/downloads.ts`.
 - Mobile artifact names (`hacker-news-android.apk`, `hacker-news-ios.zip`)
   shared by CI and the downloads page.

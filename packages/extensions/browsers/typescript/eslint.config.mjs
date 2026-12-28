@@ -18,6 +18,14 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
   tseslint.configs.recommended,
   {
     ignores: ['dist/**', 'node_modules/**', 'coverage/**', '.build/**'],

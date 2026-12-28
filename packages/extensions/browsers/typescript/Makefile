@@ -39,7 +39,7 @@ xpi:
 crx:
 	mkdir -p $(ARTIFACTS)
 	rm -f $(ARTIFACTS)/$(ARTIFACT_NAME)-v3.crx
-	python3 scripts/make-crx.py $(V3) $(CURDIR)/$(ARTIFACTS)/$(ARTIFACT_NAME)-v3.crx $(CURDIR)/$(BUILD)/crx-key.pem
+	node scripts/make-crx.mjs $(V3) $(CURDIR)/$(ARTIFACTS)/$(ARTIFACT_NAME)-v3.crx $(CURDIR)/$(BUILD)/crx-key.pem
 
 lint:
 	pnpm exec eslint .

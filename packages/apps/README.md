@@ -5,9 +5,9 @@ the live top-posts mirror.
 
 ## Platforms
 
-| Path                            | App                                                                     | Status |
-| ------------------------------- | ----------------------------------------------------------------------- | ------ |
-| [`mobile/tauri`](mobile/tauri/) | Hacker News for Android/iOS — Tauri 2 shell wrapping the landing export | active |
+| Path                          | App                                                                     | Status |
+| ----------------------------- | ----------------------------------------------------------------------- | ------ |
+| [`cross/tauri`](cross/tauri/) | Hacker News for Android/iOS — Tauri 2 shell wrapping the landing export | active |
 
 Future platforms slot in as sibling directories — `apps/cross/…`,
 `apps/desktop/<toolkit>/` — without touching shared logic.

@@ -11,7 +11,7 @@ companion.hacker.news/
 │   ├── extensions/
 │   │   └── browsers/        # typescript/ WebExtension + swift/ Safari wrapper
 │   ├── apps/
-│   │   └── mobile/tauri/    # Self-contained HN reader + Tauri 2 shell (Android/iOS)
+│   │   └── cross/tauri/    # Self-contained HN reader + Tauri 2 shell (Android/iOS)
 │   └── landing/             # Next.js static site — home, /downloads, /docs, /swagger
 ```
 

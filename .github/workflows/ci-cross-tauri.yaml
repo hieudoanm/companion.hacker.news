@@ -1,0 +1,116 @@
+name: CI / Cross Tauri
+
+permissions:
+  contents: read
+
+on:
+  push:
+    paths:
+      - '.github/workflows/ci-cross-tauri.yaml'
+      - '.ovm.toml'
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+      - packages/apps/cross/**
+    branches:
+      - master
+  pull_request:
+    paths:
+      - '.github/workflows/ci-cross-tauri.yaml'
+      - '.ovm.toml'
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - turbo.json
+      - packages/apps/cross/**
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group:
+    ci-cross-tauri-${{ github.workflow }}-${{ github.event.pull_request.number
+    || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cross-tauri:
+    name: Cross - Tauri (${{ matrix.platform }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            os: ubuntu-latest
+            rust-target: aarch64-linux-android
+          - platform: ios
+            os: macos-latest
+            rust-target: aarch64-apple-ios
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'node rust'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Set up java via ovm
+        if: matrix.platform == 'android'
+        uses: hieudoanm/open.version.manager@master
+        with:
+          install: 'java'
+      - name: Set up Android SDK
+        if: matrix.platform == 'android'
+        uses: android-actions/setup-android@v4.0.4
+      - name: Set NDK path
+        if: matrix.platform == 'android'
+        run: |
+          NDK_VERSION="$(ls "$ANDROID_HOME/ndk" | sort -V | tail -1)"
+          test -n "$NDK_VERSION"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - name: Init Android project
+        if: matrix.platform == 'android'
+        working-directory: packages/apps/cross/tauri
+        run: pnpm exec tauri android init --ci
+      - name: Build Android APK
+        if: matrix.platform == 'android'
+        working-directory: packages/apps/cross/tauri
+        run: pnpm exec tauri android build --ci --debug --apk --target aarch64
+      - name: Stage Android APK
+        if: matrix.platform == 'android'
+        shell: bash
+        run: |
+          APK="$(find packages/apps/cross/tauri/src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -n 1)"
+          test -n "$APK"
+          cp "$APK" hacker-news-android.apk
+      - name: Upload Android APK
+        if: matrix.platform == 'android'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: hacker-news-android
+          path: hacker-news-android.apk
+          if-no-files-found: error
+          retention-days: 7
+      - name: Build iOS archive
+        if: matrix.platform == 'ios'
+        working-directory: packages/apps/cross/tauri
+        run: pnpm exec tauri ios build --ci --debug --no-sign --archive-only
+      - name: Package iOS archive
+        if: matrix.platform == 'ios'
+        shell: bash
+        run: |
+          ARCHIVE="$(find packages/apps/cross/tauri/src-tauri/gen/apple/build -maxdepth 1 -name '*.xcarchive' -print -quit)"
+          test -n "$ARCHIVE"
+          ARCHIVE_NAME="$(basename "$ARCHIVE")"
+          (cd "$(dirname "$ARCHIVE")" && zip -qry "$GITHUB_WORKSPACE/hacker-news-ios.zip" "$ARCHIVE_NAME")
+      - name: Upload iOS archive
+        if: matrix.platform == 'ios'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: hacker-news-ios
+          path: hacker-news-ios.zip
+          if-no-files-found: error
+          retention-days: 7

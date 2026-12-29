@@ -9,7 +9,7 @@ the live top-posts mirror.
 | ------------------------------- | ----------------------------------------------------------------------- | ------ |
 | [`mobile/tauri`](mobile/tauri/) | Hacker News for Android/iOS — Tauri 2 shell wrapping the landing export | active |
 
-Future platforms slot in as sibling directories — `apps/mobile/…`,
+Future platforms slot in as sibling directories — `apps/cross/…`,
 `apps/desktop/<toolkit>/` — without touching shared logic.
 
 ## Conventions

@@ -41,7 +41,7 @@ mirror of the top posts, and a static site with downloads and API docs.
 ```text
 packages/
   extensions/browsers/   # typescript/ WebExtension + swift/ Safari wrapper
-  apps/mobile/tauri/     # self-contained HN reader + Tauri shell
+  apps/cross/tauri/     # self-contained HN reader + Tauri shell
   landing/               # Next.js static site
 scripts/                 # install.sh (prebuilt release) / install-local.sh
 assets/                  # branding (svg → png via svg-to-png.sh)
@@ -75,9 +75,9 @@ Checks (also run by CI and the Husky pre-commit hook):
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 
-The mobile Tauri shell lives in `packages/apps/mobile/tauri` — see
-[`packages/apps/mobile/tauri/AGENTS.md`](packages/apps/mobile/tauri/AGENTS.md)
-for the `pnpm --filter @hacker.news.companion/mobile tauri:*` commands.
+The mobile Tauri shell lives in `packages/apps/cross/tauri` — see
+[`packages/apps/cross/tauri/AGENTS.md`](packages/apps/cross/tauri/AGENTS.md) for
+the `pnpm --filter @hacker.news.companion/tauri tauri:*` commands.
 
 ## Documentation
 

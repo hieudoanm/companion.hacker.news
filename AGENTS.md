@@ -22,7 +22,7 @@ pnpm install
 pnpm --filter @hacker.news.companion/landing dev      # landing site on :3000
 pnpm --filter @hacker.news.companion/browser build    # extension → typescript/dist/v2 + dist/v3
 pnpm --filter @hacker.news.companion/browser package  # also produces download/*.zip + *.xpi + *.crx
-pnpm --filter @hacker.news.companion/mobile tauri:dev   # mobile shell (uses :3100)
+pnpm --filter @hacker.news.companion/tauri tauri:dev   # mobile shell (uses :3100)
 ```
 
 ## Validation

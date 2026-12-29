@@ -19,7 +19,7 @@
 ```bash
 pnpm install
 pnpm --filter @hacker.news.companion/landing dev       # :3000
-pnpm --filter @hacker.news.companion/mobile dev        # mobile reader on :3100
+pnpm --filter @hacker.news.companion/tauri dev        # mobile reader on :3100
 pnpm --filter @hacker.news.companion/browser build     # typescript/dist/v2 + dist/v3
 pnpm --filter @hacker.news.companion/browser package   # + download artifacts
 pnpm typecheck && pnpm lint && pnpm test && pnpm build

@@ -50,8 +50,8 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.hacker.news/mas
 pnpm install
 pnpm extension:package        # → packages/extensions/browsers/download/
 pnpm landing:build            # → packages/landing/out/
-pnpm --filter @hacker.news.companion/mobile tauri:android:build
-pnpm --filter @hacker.news.companion/mobile tauri:ios:build
+pnpm --filter @hacker.news.companion/tauri tauri:android:build
+pnpm --filter @hacker.news.companion/tauri tauri:ios:build
 ```
 
 ### What's inside
@@ -63,7 +63,7 @@ pnpm --filter @hacker.news.companion/mobile tauri:ios:build
   ([`packages/landing`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/landing))
   — `/`, `/downloads`, `/swagger`.
 - **Tauri shell** —
-  [`packages/apps/mobile/tauri`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/apps/mobile/tauri)
+  [`packages/apps/cross/tauri`](https://github.com/hieudoanm/companion.hacker.news/tree/master/packages/apps/cross/tauri)
   produces the mobile artifacts above.
 
 ### Documentation

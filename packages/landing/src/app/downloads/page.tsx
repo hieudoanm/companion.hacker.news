@@ -69,18 +69,18 @@ const DownloadsPage: FC = () => {
               </h3>
               <p className='text-base-content/60 mb-4 text-sm'>
                 The Android and iOS builds wrap this site in a Tauri shell. The project lives in{' '}
-                <code className='font-mono text-xs'>packages/apps/mobile/tauri</code>; initialize
-                the platform projects once, then run the dev or build targets:
+                <code className='font-mono text-xs'>packages/apps/cross/tauri</code>; initialize the
+                platform projects once, then run the dev or build targets:
               </p>
               <pre className='bg-neutral text-neutral-content overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm'>
-                {`pnpm --filter @hacker.news.companion/mobile tauri:android:init
-pnpm --filter @hacker.news.companion/mobile tauri:android:dev
-pnpm --filter @hacker.news.companion/mobile tauri:ios:init
-pnpm --filter @hacker.news.companion/mobile tauri:ios:build`}
+                {`pnpm --filter @hacker.news.companion/tauri tauri:android:init
+pnpm --filter @hacker.news.companion/tauri tauri:android:dev
+pnpm --filter @hacker.news.companion/tauri tauri:ios:init
+pnpm --filter @hacker.news.companion/tauri tauri:ios:build`}
               </pre>
               <p className='text-base-content/50 mt-4 text-sm'>
                 Android needs the Android SDK/NDK; iOS builds require macOS with Xcode. See{' '}
-                <code className='font-mono text-xs'>packages/apps/mobile/tauri/AGENTS.md</code> for
+                <code className='font-mono text-xs'>packages/apps/cross/tauri/AGENTS.md</code> for
                 details.
               </p>
             </div>

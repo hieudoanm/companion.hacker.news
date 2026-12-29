@@ -70,7 +70,7 @@ See [`01-requirements.md`](01-requirements.md).
 | ------------------------------ | ------------------------------------------------------------------------- |
 | `packages/extensions/browsers` | Extension workspace: `typescript/` WebExtension + `swift/` Safari wrapper |
 | `packages/landing`             | Next.js static marketing/docs site                                        |
-| `packages/apps/mobile/tauri`   | Self-contained HN reader + Tauri shell                                    |
+| `packages/apps/cross/tauri`    | Self-contained HN reader + Tauri shell                                    |
 | `scripts/`                     | install.sh / install-local.sh                                             |
 | `assets/`                      | Branding (`svg-to-png.sh`)                                                |
 

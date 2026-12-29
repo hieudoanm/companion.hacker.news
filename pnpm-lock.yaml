@@ -213,7 +213,7 @@ importers:
         specifier: 2.11.18
         version: 2.11.18
 
-  packages/apps/mobile/tauri:
+  packages/apps/cross/tauri:
     dependencies:
       daisyui:
         specifier: 5.8.3

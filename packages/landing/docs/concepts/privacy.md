@@ -28,7 +28,7 @@ Every surface of Hacker News Companion is local or public-data only.
 
 ## Mobile apps
 
-The Tauri app in `packages/apps/mobile/tauri` contains the Posts reader —
+The Tauri app in `packages/apps/cross/tauri` contains the Posts reader —
 same public-data fetches, same zero telemetry.
 
 ## Downloads folder / data stored

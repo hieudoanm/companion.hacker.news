@@ -36,7 +36,7 @@ const FEATURES: Feature[] = [
   },
   {
     title: 'Mobile apps, too',
-    body: 'The same site ships as a Tauri app for Android and iOS — run pnpm --filter @hacker.news.companion/mobile tauri:android:dev or pnpm --filter @hacker.news.companion/mobile tauri:ios:dev to build and install it on a device.',
+    body: 'The same site ships as a Tauri app for Android and iOS — run pnpm --filter @hacker.news.companion/tauri tauri:android:dev or pnpm --filter @hacker.news.companion/tauri tauri:ios:dev to build and install it on a device.',
     icon: PiDeviceMobile,
   },
   {

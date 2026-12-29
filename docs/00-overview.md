@@ -12,7 +12,7 @@ Product vision and scope for Hacker News Companion.
 - **Surfaces:** `packages/extensions/browsers` (`typescript/` esbuild dual build
   → `typescript/dist/v2` MV2 + `typescript/dist/v3` MV3, `swift/` Safari
   wrapper), `packages/landing` (Next.js static export),
-  `packages/apps/mobile/tauri` (Next.js reader + Tauri 2 shell),
+  `packages/apps/cross/tauri` (Next.js reader + Tauri 2 shell),
   `scripts/install*.sh`, `assets/`.
 - **Scope boundary:** the extension makes no network requests and loads no
   remote code; mobile apps read only public HN API data and ship as

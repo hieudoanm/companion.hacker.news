@@ -10,9 +10,9 @@
   documentation, downloads, and `/swagger`; the OpenAPI YAML in
   `public/openapi/companion.hacker.news.yaml` documents the official HN Firebase
   API.
-- **`packages/apps/mobile/tauri`** — self-contained Next.js 16 static export
-  with a live HN story reader, wrapped in a Tauri 2 shell for Android/iOS. It
-  does not consume the landing site's `out/`.
+- **`packages/apps/cross/tauri`** — self-contained Next.js 16 static export with
+  a live HN story reader, wrapped in a Tauri 2 shell for Android/iOS. It does
+  not consume the landing site's `out/`.
 - **`scripts/`** — `install.sh`/`install-local.sh` resolve
   `download/*.{zip,xpi,crx}` artifacts (shared naming contract).
 
@@ -24,7 +24,7 @@
 | ------------------------------ | -------------------------------------------------------------- |
 | `packages/extensions/browsers` | HN Companion (`typescript/` esbuild + `swift/` Safari wrapper) |
 | `packages/landing`             | Next.js 16 static marketing/docs/downloads site                |
-| `packages/apps/mobile/tauri`   | Next.js 16 HN reader + Tauri 2 mobile shell                    |
+| `packages/apps/cross/tauri`    | Next.js 16 HN reader + Tauri 2 mobile shell                    |
 
 ## Extension design
 

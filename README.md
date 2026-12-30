@@ -36,17 +36,6 @@ mirror of the top posts, and a static site with downloads and API docs.
   shell; CI publishes a debug Android APK and an unsigned iOS `.xcarchive` to
   the rolling `latest` release.
 
-## Repository layout
-
-```text
-packages/
-  extensions/browsers/   # typescript/ WebExtension + swift/ Safari wrapper
-  apps/cross/tauri/     # self-contained HN reader + Tauri shell
-  landing/               # Next.js static site
-scripts/                 # install.sh (prebuilt release) / install-local.sh
-assets/                  # branding (svg → png via svg-to-png.sh)
-```
-
 ## Get started
 
 Install the extension from the latest release:
@@ -59,25 +48,6 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.hacker.news/mas
 ```
 
 Both accept `--chrome` (default), `--firefox`, `--legacy`, and `--all`.
-
-## Development
-
-```bash
-pnpm install
-pnpm landing:dev        # landing site on :3000
-pnpm extension:build    # extension → typescript/dist/v2 + dist/v3
-pnpm extension:package  # also produces download/*.zip + *.xpi + *.crx
-```
-
-Checks (also run by CI and the Husky pre-commit hook):
-
-```bash
-pnpm typecheck && pnpm lint && pnpm test && pnpm build
-```
-
-The mobile Tauri shell lives in `packages/apps/cross/tauri` — see
-[`packages/apps/cross/tauri/AGENTS.md`](packages/apps/cross/tauri/AGENTS.md) for
-the `pnpm --filter @hacker.news.companion/tauri tauri:*` commands.
 
 ## Documentation
 

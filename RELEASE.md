@@ -44,16 +44,6 @@ curl -fsSL https://raw.githubusercontent.com/hieudoanm/companion.hacker.news/mas
 ./scripts/install-local.sh --all
 ```
 
-### Build from source
-
-```sh
-pnpm install
-pnpm extension:package        # → packages/extensions/browsers/download/
-pnpm landing:build            # → packages/landing/out/
-pnpm --filter @hacker.news.companion/tauri tauri:android:build
-pnpm --filter @hacker.news.companion/tauri tauri:ios:build
-```
-
 ### What's inside
 
 - **Extension**

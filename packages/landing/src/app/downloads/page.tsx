@@ -73,10 +73,10 @@ const DownloadsPage: FC = () => {
                 platform projects once, then run the dev or build targets:
               </p>
               <pre className='bg-neutral text-neutral-content overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm'>
-                {`pnpm --filter @hacker.news.companion/tauri tauri:android:init
-pnpm --filter @hacker.news.companion/tauri tauri:android:dev
-pnpm --filter @hacker.news.companion/tauri tauri:ios:init
-pnpm --filter @hacker.news.companion/tauri tauri:ios:build`}
+                {`pnpm --filter @companion.hacker.news/tauri tauri:android:init
+pnpm --filter @companion.hacker.news/tauri tauri:android:dev
+pnpm --filter @companion.hacker.news/tauri tauri:ios:init
+pnpm --filter @companion.hacker.news/tauri tauri:ios:build`}
               </pre>
               <p className='text-base-content/50 mt-4 text-sm'>
                 Android needs the Android SDK/NDK; iOS builds require macOS with Xcode. See{' '}
@@ -102,7 +102,7 @@ pnpm --filter @hacker.news.companion/tauri tauri:ios:build`}
               </p>
               <code className='bg-neutral text-neutral-content block overflow-x-auto rounded-lg px-4 py-3 font-mono text-sm'>
                 git clone {GITHUB} && cd hacker.news && pnpm install && pnpm --filter
-                @hacker.news.companion/browser package
+                @companion.hacker.news/browser package
               </code>
               <p className='text-base-content/50 mt-4 text-sm'>
                 Releases:{' '}

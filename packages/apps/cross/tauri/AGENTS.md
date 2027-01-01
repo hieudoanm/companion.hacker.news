@@ -1,4 +1,4 @@
-# AGENTS.md — @hacker.news.companion/tauri
+# AGENTS.md — @companion.hacker.news/tauri
 
 The Hacker News Companion mobile app: a self-contained Next.js 16 static export
 (live HN story reader) wrapped by a Tauri 2 shell for Android/iOS.

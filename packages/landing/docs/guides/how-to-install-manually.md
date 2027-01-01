@@ -50,8 +50,8 @@ Extension artifacts are named
 ## From a local build
 
 ```sh
-pnpm --filter @hacker.news.companion/browser build   # → typescript/dist/v2 + dist/v3
+pnpm --filter @companion.hacker.news/browser build   # → typescript/dist/v2 + dist/v3
 ```
 
 Then load `typescript/dist/v3` (MV3) or `typescript/dist/v2` (MV2) unpacked via the steps above.
-`pnpm --filter @hacker.news.companion/browser package` produces the release artifacts.
+`pnpm --filter @companion.hacker.news/browser package` produces the release artifacts.

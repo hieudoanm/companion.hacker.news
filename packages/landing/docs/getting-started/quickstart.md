@@ -29,6 +29,6 @@ The script detects your browser and installs the right build — Chromium MV3
 
 ## Try the mobile app
 
-Build the Tauri app (`pnpm --filter @hacker.news.companion/tauri tauri:dev`) — the
+Build the Tauri app (`pnpm --filter @companion.hacker.news/tauri tauri:dev`) — the
 Posts section serves live top/new/best/ask lists fetched in the app from
 the public Hacker News API. No account, no key.

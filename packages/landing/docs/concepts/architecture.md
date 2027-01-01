@@ -33,7 +33,7 @@ Next.js 16 static export (`output: "export"`) → GitHub Pages:
 
 ## Mobile app (`packages/apps/cross/tauri`)
 
-`@hacker.news.companion/tauri` is a self-contained Next.js app (its own `src/`,
+`@companion.hacker.news/tauri` is a self-contained Next.js app (its own `src/`,
 static export → `out/`) wrapped by a Tauri 2 shell for Android/iOS:
 
 - `/` — feed picker; `/[type]/` — live HN lists (top/new/best/ask/show/job). `src/lib/posts.ts`

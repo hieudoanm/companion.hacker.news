@@ -6,7 +6,7 @@ Android/iOS/desktop. See `tauri/AGENTS.md` for package conventions.
 
 ## Layout
 
-- `tauri/` (`@hacker.news.companion/tauri`) — the app itself:
+- `tauri/` (`@companion.hacker.news/tauri`) — the app itself:
   - `src/app/` — routes: `/` feed picker; `/[type]/` live lists
     (top/new/best/ask/show/job)
   - `src/lib/posts.ts` — Hacker News Firebase API client
@@ -19,7 +19,7 @@ Android/iOS/desktop. See `tauri/AGENTS.md` for package conventions.
 ## Commands
 
 Run from `packages/apps/cross/tauri` (or via
-`pnpm --filter @hacker.news.companion/tauri`):
+`pnpm --filter @companion.hacker.news/tauri`):
 
 ```bash
 pnpm dev                        # Next.js dev server on :3100 (matches tauri devUrl)

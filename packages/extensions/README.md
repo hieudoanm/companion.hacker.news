@@ -1,6 +1,6 @@
 # packages/extensions — Hacker News Companion browser extension
 
-`@hacker.news.companion/browser` — prettifies the bare Hacker News sign-in and
+`@companion.hacker.news/browser` — prettifies the bare Hacker News sign-in and
 password-reset pages (`/login`, `/forgot`, `/forget`) into card-based pages with
 a top bar, plus a floating widget for quick actions and theme control. Pure
 presentational content script — no network requests, no remote scripts. See
@@ -38,7 +38,7 @@ make safari                           # macOS Swift/Xcode wrapper package
 ```
 
 The same TypeScript package commands remain available from the repository root
-through `pnpm --filter @hacker.news.companion/browser`.
+through `pnpm --filter @companion.hacker.news/browser`.
 
 ## Conventions
 

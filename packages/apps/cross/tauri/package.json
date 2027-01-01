@@ -1,5 +1,5 @@
 {
-  "name": "@hacker.news.companion/tauri",
+  "name": "@companion.hacker.news/tauri",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.31.0",

@@ -4,9 +4,9 @@
   "version": "0.0.1",
   "identifier": "io.github.hieudoanm.companion.hacker.news",
   "build": {
-    "beforeDevCommand": "pnpm --filter @hacker.news.companion/tauri dev",
+    "beforeDevCommand": "pnpm --filter @companion.hacker.news/tauri dev",
     "devUrl": "http://localhost:3100",
-    "beforeBuildCommand": "pnpm --filter @hacker.news.companion/tauri build",
+    "beforeBuildCommand": "pnpm --filter @companion.hacker.news/tauri build",
     "frontendDist": "../out"
   },
   "app": {

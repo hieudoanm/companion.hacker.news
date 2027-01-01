@@ -75,11 +75,11 @@ pnpm run format:check    # prettier
 ## Validation
 
 ```bash
-pnpm --filter @hacker.news.companion/browser typecheck
-pnpm --filter @hacker.news.companion/browser lint
-pnpm --filter @hacker.news.companion/browser test
-pnpm --filter @hacker.news.companion/browser build
-pnpm --filter @hacker.news.companion/browser package   # when touching manifests/packaging
+pnpm --filter @companion.hacker.news/browser typecheck
+pnpm --filter @companion.hacker.news/browser lint
+pnpm --filter @companion.hacker.news/browser test
+pnpm --filter @companion.hacker.news/browser build
+pnpm --filter @companion.hacker.news/browser package   # when touching manifests/packaging
 ```
 
 Keep test coverage at or above 80%. Do not commit `typescript/dist/`,

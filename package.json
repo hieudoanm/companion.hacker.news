@@ -1,5 +1,5 @@
 {
-  "name": "@hacker.news.companion/workspace",
+  "name": "@companion.hacker.news/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "Hacker News Companion: browser extension, landing site, and mobile app",
@@ -23,10 +23,10 @@
     "typecheck": "turbo run typecheck",
     "format": "turbo run format",
     "format:check": "turbo run format:check",
-    "extension:build": "pnpm --filter @hacker.news.companion/browser build",
-    "extension:package": "pnpm --filter @hacker.news.companion/browser package",
-    "landing:build": "pnpm --filter @hacker.news.companion/landing build",
-    "landing:dev": "pnpm --filter @hacker.news.companion/landing dev",
+    "extension:build": "pnpm --filter @companion.hacker.news/browser build",
+    "extension:package": "pnpm --filter @companion.hacker.news/browser package",
+    "landing:build": "pnpm --filter @companion.hacker.news/landing build",
+    "landing:dev": "pnpm --filter @companion.hacker.news/landing dev",
     "prepare": "husky || true"
   },
   "devDependencies": {

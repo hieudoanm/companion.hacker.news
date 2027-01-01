@@ -1,4 +1,4 @@
-# @hacker.news.companion/landing
+# @companion.hacker.news/landing
 
 Static landing site for [Hacker News](https://news.ycombinator.com) tools:
 
@@ -12,24 +12,24 @@ static files.
 ## Mobile app (Tauri)
 
 The Android/iOS app is a self-contained Next.js app + Tauri 2 shell in
-`packages/apps/cross/tauri` (`@hacker.news.companion/tauri`) — it owns the story feeds (`/`, `/[type]`) and does **not** consume this package's `out/`. See its `AGENTS.md`.
+`packages/apps/cross/tauri` (`@companion.hacker.news/tauri`) — it owns the story feeds (`/`, `/[type]`) and does **not** consume this package's `out/`. See its `AGENTS.md`.
 
 ```bash
-pnpm --filter @hacker.news.companion/tauri tauri:android:init   # once
-pnpm --filter @hacker.news.companion/tauri tauri:android:dev    # needs Android SDK/NDK
-pnpm --filter @hacker.news.companion/tauri tauri:ios:init       # once, macOS + Xcode
-pnpm --filter @hacker.news.companion/tauri tauri:ios:dev
-pnpm --filter @hacker.news.companion/tauri tauri:android:build  # release artifacts
-pnpm --filter @hacker.news.companion/tauri tauri:ios:build
+pnpm --filter @companion.hacker.news/tauri tauri:android:init   # once
+pnpm --filter @companion.hacker.news/tauri tauri:android:dev    # needs Android SDK/NDK
+pnpm --filter @companion.hacker.news/tauri tauri:ios:init       # once, macOS + Xcode
+pnpm --filter @companion.hacker.news/tauri tauri:ios:dev
+pnpm --filter @companion.hacker.news/tauri tauri:android:build  # release artifacts
+pnpm --filter @companion.hacker.news/tauri tauri:ios:build
 ```
 
 ## Development
 
 ```bash
 pnpm install
-pnpm --filter @hacker.news.companion/landing dev     # http://localhost:3000
-pnpm --filter @hacker.news.companion/landing build   # static export → out/
-pnpm --filter @hacker.news.companion/landing test
+pnpm --filter @companion.hacker.news/landing dev     # http://localhost:3000
+pnpm --filter @companion.hacker.news/landing build   # static export → out/
+pnpm --filter @companion.hacker.news/landing test
 ```
 
 Production builds assume the GitHub Pages base path `/companion.hacker.news` (see

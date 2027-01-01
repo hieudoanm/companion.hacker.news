@@ -18,10 +18,10 @@
 
 ```bash
 pnpm install
-pnpm --filter @hacker.news.companion/landing dev       # :3000
-pnpm --filter @hacker.news.companion/tauri dev        # mobile reader on :3100
-pnpm --filter @hacker.news.companion/browser build     # typescript/dist/v2 + dist/v3
-pnpm --filter @hacker.news.companion/browser package   # + download artifacts
+pnpm --filter @companion.hacker.news/landing dev       # :3000
+pnpm --filter @companion.hacker.news/tauri dev        # mobile reader on :3100
+pnpm --filter @companion.hacker.news/browser build     # typescript/dist/v2 + dist/v3
+pnpm --filter @companion.hacker.news/browser package   # + download artifacts
 pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
 

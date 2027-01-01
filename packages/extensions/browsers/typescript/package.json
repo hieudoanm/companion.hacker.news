@@ -1,5 +1,5 @@
 {
-  "name": "@hacker.news.companion/browser",
+  "name": "@companion.hacker.news/browser",
   "version": "0.0.1",
   "private": true,
   "description": "Hacker News Companion browser extension — prettify Hacker News login and password-reset pages with a floating in-page control widget.",
